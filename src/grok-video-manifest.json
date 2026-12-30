@@ -1,0 +1,14 @@
+{
+  "engine": "grok",
+  "fullBody": true,
+  "width": 384,
+  "height": 576,
+  "fps": 60,
+  "feetY": 0.944444,
+  "contentBounds": { "x": 0.072917, "y": 0.017361, "width": 0.885417, "height": 0.928819 },
+  "clips": {
+    "idle": { "asset": "grok-idle-60fps", "frames": 80, "loop": true },
+    "working": { "asset": "grok-working-60fps", "frames": 64, "loop": true },
+    "celebrate": { "asset": "grok-celebrate-60fps", "frames": 108, "loop": false, "hop": [0, 0, 0, 0, 21, 34, 40, 38, 31, 19, 7, 0, 0] }
+  }
+}

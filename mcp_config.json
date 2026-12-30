@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "df": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/server.mjs"],
+      "env": { "PLUGIN_DATA": "${PLUGIN_DATA}" }
+    }
+  }
+}

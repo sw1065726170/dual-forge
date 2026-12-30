@@ -1,0 +1,38 @@
+# Dependencies and generated files
+node_modules/
+desktop/node_modules/
+dist/
+desktop/dist/
+desktop/app-lib/
+desktop/resources/
+desktop/release/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# Local data, credentials and working assets
+data/
+refs/
+config.json
+config.json.*
+*.jsonl
+*.log
+*.lock
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+
+# Editors, OS and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.tmp
+*.bak
+*.swp
+*~

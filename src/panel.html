@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="ai-portrait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>AI 娘派遣所</title>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2 4.5h6M12 4.5h2M2 11.5h2M8 11.5h6"/><circle cx="10" cy="4.5" r="1.75"/><circle cx="6" cy="11.5" r="1.75"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 2v3.2h-3.2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.5 4.5h11M6 4.5v-2h4v2M4 4.5l.6 9h6.8l.6-9"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 16 16"><path d="M5 3v10M2.5 10.5 5 13l2.5-2.5M9.5 4h4.5M9.5 8H13M9.5 12h2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-3h-8v8h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 4.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.2 14.3 13.5H1.7ZM8 6.5v3.2M8 11.6v.1"/></symbol>
+  <symbol id="i-think" viewBox="0 0 16 16"><path d="M5.8 11.2a4.6 4.6 0 1 1 4.4 0v1.3H5.8ZM6.5 14.5h3"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 16 16"><path d="m2.5 4 4 4-4 4M8 12.5h5.5"/></symbol>
+  <symbol id="i-result" viewBox="0 0 16 16"><path d="M13.5 3v5.5h-10M6.5 5.5l-3 3 3 3"/></symbol>
+  <symbol id="i-message" viewBox="0 0 16 16"><path d="M2.5 3h11v8H7.8L4.8 13.6V11H2.5ZM5.2 6h5.6M5.2 8.3h3.6"/></symbol>
+  <symbol id="i-usage" viewBox="0 0 16 16"><path d="M2.2 11.5a5.9 5.9 0 1 1 11.6 0M8 10.5l2.8-3.6"/></symbol>
+  <symbol id="i-start" viewBox="0 0 16 16"><path d="m5 3 8 5-8 5Z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.5 14V2.5h8.8L10 5.7l2.3 3.3H3.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M6 2.5v3M10 2.5v3M4 5.5h8v2a4 4 0 0 1-8 0ZM8 11.5v2.5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h6"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 16 16"><path d="M1.5 8.5h3L6.5 3l3 10 2-4.5h3"/></symbol>
+  <symbol id="i-parallel" viewBox="0 0 16 16"><path d="M6 3.5v9M10 3.5v9"/></symbol>
+  <symbol id="i-backend" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1"/><rect x="2.5" y="9" width="11" height="4.5" rx="1"/><path d="M5 4.75h.1M5 11.25h.1"/></symbol>
+  <symbol id="i-frontend" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.2"/><path d="M2 6h12M6.5 6v7.5"/></symbol>
+  <symbol id="i-review" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.3 10.3 3.4 3.4M5.2 7.1l1.3 1.3 2.3-2.5"/></symbol>
+  <symbol id="i-grok" viewBox="0 0 16 16"><path d="M9.2 1.8 3.4 9.2h4l-.8 5 6-7.6H8.4Z"/></symbol>
+  <symbol id="i-gemini" viewBox="0 0 16 16"><path d="M7 3Q8.2 7.8 13 9Q8.2 10.2 7 15Q5.8 10.2 1 9Q5.8 7.8 7 3Z"/><path d="M13 1.6v3.6M11.2 3.4h3.6"/></symbol>
+  <symbol id="i-probe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="1.4"/><path d="M5.2 10.8a4 4 0 0 1 0-5.6M10.8 5.2a4 4 0 0 1 0 5.6M3.1 12.9a7 7 0 0 1 0-9.8M12.9 3.1a7 7 0 0 1 0 9.8"/></symbol>
+  <symbol id="i-cheer" viewBox="0 0 16 16"><path d="M7.5 3.2Q8.3 7.7 12.8 8.5Q8.3 9.3 7.5 13.8Q6.7 9.3 2.2 8.5Q6.7 7.7 7.5 3.2ZM13 2v2.6M11.7 3.3h2.6M2.6 2.8v1.8M1.7 3.7h1.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="6.6" rx="1.4"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2"/></symbol>
+  <symbol id="i-pipeline" viewBox="0 0 16 16"><circle cx="3.5" cy="4" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="12.5" cy="8" r="1.6"/><path d="M5.1 4C9 4 7.5 8 10.9 8M5.1 12C9 12 7.5 8 10.9 8"/></symbol>
+  <symbol id="i-chibi" viewBox="0 0 16 16"><path d="M8 3.6c-3.4 0-5.6 2.1-5.6 5s2.2 5 5.6 5 5.6-2.1 5.6-5-2.2-5-5.6-5ZM8 3.6c-.2-1.2.4-2 1.6-2.2M5.8 7.7v.9M10.2 7.7v.9M6.7 10.7c.8.6 1.8.6 2.6 0"/></symbol>
+  <symbol id="i-portrait" viewBox="0 0 16 16"><rect x="2.6" y="1.8" width="10.8" height="12.4" rx=".8"/><circle cx="8" cy="6.2" r="2"/><path d="M4.7 12c.3-1.9 1.6-2.8 3.3-2.8s3 .9 3.3 2.8"/></symbol>
+  <!-- 以下为场景、花纹与进度滑块等装饰图形。角色只使用 assets/characters 中的正式素材。 -->
+  <pattern id="stars" width="720" height="720" patternUnits="userSpaceOnUse"><circle cx="412" cy="425" r="1.1" fill="#fff" opacity="0.39"/><circle cx="87" cy="365" r="0.5" fill="#BFF5EA" opacity="0.27"/><circle cx="357" cy="334" r="0.4" fill="#D9D0FF" opacity="0.29"/><circle cx="194" cy="6" r="1.1" fill="#D9D0FF" opacity="0.50"/><circle cx="609" cy="549" r="1.1" fill="#fff" opacity="0.70"/><circle cx="716" cy="181" r="1.0" fill="#fff" opacity="0.59"/><circle cx="186" cy="154" r="1.3" fill="#fff" opacity="0.72"/><circle cx="130" cy="529" r="0.7" fill="#D9D0FF" opacity="0.55"/><circle cx="142" cy="317" r="0.7" fill="#D9D0FF" opacity="0.63"/><circle cx="688" cy="367" r="0.7" fill="#BFF5EA" opacity="0.34"/><circle cx="280" cy="218" r="0.5" fill="#fff" opacity="0.32"/><circle cx="493" cy="488" r="0.5" fill="#fff" opacity="0.42"/><circle cx="681" cy="276" r="0.5" fill="#FFE3C0" opacity="0.66"/><circle cx="191" cy="344" r="0.9" fill="#FFE3C0" opacity="0.49"/><circle cx="436" cy="78" r="0.8" fill="#FFE3C0" opacity="0.53"/><circle cx="645" cy="449" r="1.2" fill="#fff" opacity="0.67"/><circle cx="541" cy="689" r="0.4" fill="#fff" opacity="0.54"/><circle cx="150" cy="575" r="1.4" fill="#FFE3C0" opacity="0.56"/><circle cx="481" cy="170" r="1.0" fill="#D9D0FF" opacity="0.59"/><circle cx="640" cy="575" r="1.0" fill="#BFF5EA" opacity="0.40"/><circle cx="148" cy="444" r="0.6" fill="#BFF5EA" opacity="0.69"/><circle cx="125" cy="125" r="0.9" fill="#FFE3C0" opacity="0.39"/><circle cx="258" cy="13" r="1.0" fill="#BFF5EA" opacity="0.45"/><circle cx="148" cy="405" r="0.5" fill="#FFE3C0" opacity="0.73"/><circle cx="427" cy="698" r="1.0" fill="#BFF5EA" opacity="0.50"/><circle cx="555" cy="196" r="1.0" fill="#BFF5EA" opacity="0.57"/><circle cx="354" cy="70" r="0.7" fill="#D9D0FF" opacity="0.27"/><circle cx="652" cy="1" r="0.6" fill="#BFF5EA" opacity="0.66"/><circle cx="527" cy="176" r="0.9" fill="#FFE3C0" opacity="0.66"/><circle cx="391" cy="113" r="1.1" fill="#BFF5EA" opacity="0.59"/><circle cx="348" cy="671" r="0.8" fill="#D9D0FF" opacity="0.29"/><circle cx="241" cy="312" r="1.3" fill="#fff" opacity="0.67"/><circle cx="275" cy="348" r="1.0" fill="#BFF5EA" opacity="0.70"/><circle cx="531" cy="447" r="1.3" fill="#FFE3C0" opacity="0.38"/><circle cx="160" cy="24" r="1.0" fill="#fff" opacity="0.65"/><circle cx="647" cy="668" r="0.6" fill="#FFE3C0" opacity="0.68"/><circle cx="712" cy="32" r="0.9" fill="#BFF5EA" opacity="0.58"/><circle cx="523" cy="135" r="1.3" fill="#BFF5EA" opacity="0.73"/><circle cx="433" cy="231" r="0.4" fill="#D9D0FF" opacity="0.26"/><circle cx="50" cy="13" r="0.9" fill="#fff" opacity="0.47"/><circle cx="441" cy="147" r="0.5" fill="#fff" opacity="0.44"/><circle cx="287" cy="237" r="0.4" fill="#FFE3C0" opacity="0.66"/><circle cx="17" cy="276" r="1.2" fill="#fff" opacity="0.37"/><circle cx="467" cy="652" r="0.9" fill="#FFE3C0" opacity="0.46"/><circle cx="675" cy="301" r="1.1" fill="#BFF5EA" opacity="0.44"/><circle cx="630" cy="72" r="1.4" fill="#D9D0FF" opacity="0.58"/><circle cx="515" cy="599" r="0.9" fill="#fff" opacity="0.36"/><circle cx="161" cy="554" r="1.0" fill="#fff" opacity="0.50"/><circle cx="294" cy="89" r="0.5" fill="#BFF5EA" opacity="0.34"/><circle cx="702" cy="237" r="1.2" fill="#fff" opacity="0.65"/><circle cx="208" cy="443" r="0.8" fill="#fff" opacity="0.53"/><circle cx="561" cy="374" r="1.2" fill="#FFE3C0" opacity="0.50"/><circle cx="213" cy="321" r="0.9" fill="#fff" opacity="0.46"/><circle cx="719" cy="627" r="0.9" fill="#FFE3C0" opacity="0.60"/><circle cx="233" cy="538" r="1.2" fill="#fff" opacity="0.60"/><circle cx="365" cy="311" r="0.9" fill="#FFE3C0" opacity="0.53"/><circle cx="300" cy="436" r="1.1" fill="#BFF5EA" opacity="0.62"/><circle cx="1" cy="47" r="0.9" fill="#D9D0FF" opacity="0.62"/><circle cx="342" cy="550" r="1.3" fill="#BFF5EA" opacity="0.52"/><circle cx="490" cy="169" r="0.6" fill="#FFE3C0" opacity="0.31"/><circle cx="411" cy="263" r="1.1" fill="#fff" opacity="0.70"/><circle cx="195" cy="215" r="0.4" fill="#D9D0FF" opacity="0.23"/><circle cx="153" cy="404" r="1.3" fill="#fff" opacity="0.50"/><circle cx="679" cy="42" r="1.3" fill="#fff" opacity="0.48"/><circle cx="561" cy="375" r="1.2" fill="#D9D0FF" opacity="0.38"/><circle cx="613" cy="553" r="0.7" fill="#BFF5EA" opacity="0.54"/><circle cx="66" cy="364" r="1.1" fill="#FFE3C0" opacity="0.74"/><circle cx="142" cy="10" r="0.8" fill="#BFF5EA" opacity="0.32"/><circle cx="127" cy="533" r="1.4" fill="#D9D0FF" opacity="0.34"/><circle cx="412" cy="695" r="1.0" fill="#fff" opacity="0.70"/><circle cx="89" cy="621" r="0.9" fill="#BFF5EA" opacity="0.53"/><circle cx="202" cy="572" r="1.0" fill="#fff" opacity="0.30"/><circle cx="140" cy="593" r="1.2" fill="#fff" opacity="0.20"/><circle cx="168" cy="158" r="0.8" fill="#BFF5EA" opacity="0.75"/><circle cx="687" cy="150" r="0.5" fill="#FFE3C0" opacity="0.58"/><circle cx="226" cy="169" r="0.8" fill="#BFF5EA" opacity="0.52"/><circle cx="632" cy="98" r="0.4" fill="#FFE3C0" opacity="0.54"/><circle cx="501" cy="669" r="1.3" fill="#FFE3C0" opacity="0.54"/><circle cx="335" cy="328" r="0.8" fill="#D9D0FF" opacity="0.45"/><circle cx="332" cy="65" r="0.4" fill="#D9D0FF" opacity="0.61"/><circle cx="645" cy="464" r="0.6" fill="#D9D0FF" opacity="0.22"/><circle cx="473" cy="273" r="0.9" fill="#FFE3C0" opacity="0.39"/><circle cx="166" cy="22" r="1.1" fill="#fff" opacity="0.32"/><circle cx="691" cy="677" r="1.2" fill="#fff" opacity="0.48"/><circle cx="360" cy="218" r="1.0" fill="#fff" opacity="0.38"/><circle cx="467" cy="529" r="0.9" fill="#fff" opacity="0.68"/><circle cx="591" cy="687" r="0.7" fill="#D9D0FF" opacity="0.25"/><circle cx="201" cy="324" r="1.4" fill="#D9D0FF" opacity="0.66"/><circle cx="309" cy="219" r="1.3" fill="#fff" opacity="0.42"/><circle cx="437" cy="500" r="0.5" fill="#FFE3C0" opacity="0.60"/><circle cx="33" cy="16" r="1.1" fill="#fff" opacity="0.71"/><circle cx="36" cy="587" r="1.0" fill="#fff" opacity="0.32"/><circle cx="623" cy="356" r="0.6" fill="#D9D0FF" opacity="0.52"/><circle cx="708" cy="641" r="1.0" fill="#fff" opacity="0.65"/><circle cx="144" cy="495" r="0.9" fill="#FFE3C0" opacity="0.32"/><circle cx="333" cy="349" r="1.3" fill="#fff" opacity="0.42"/><circle cx="382" cy="324" r="0.7" fill="#FFE3C0" opacity="0.25"/><circle cx="66" cy="454" r="0.4" fill="#FFE3C0" opacity="0.30"/><circle cx="688" cy="588" r="1.2" fill="#fff" opacity="0.24"/><circle cx="341" cy="436" r="0.6" fill="#fff" opacity="0.70"/><circle cx="4" cy="502" r="0.8" fill="#FFE3C0" opacity="0.34"/><circle cx="708" cy="317" r="0.9" fill="#D9D0FF" opacity="0.65"/><circle cx="630" cy="417" r="1.2" fill="#FFE3C0" opacity="0.74"/><circle cx="675" cy="380" r="1.3" fill="#fff" opacity="0.25"/><circle cx="83" cy="159" r="0.8" fill="#FFE3C0" opacity="0.30"/><circle cx="47" cy="354" r="0.8" fill="#FFE3C0" opacity="0.24"/><circle cx="185" cy="100" r="0.8" fill="#FFE3C0" opacity="0.37"/><circle cx="414" cy="298" r="1.1" fill="#FFE3C0" opacity="0.64"/><circle cx="631" cy="409" r="1.1" fill="#fff" opacity="0.69"/><circle cx="595" cy="270" r="1.3" fill="#BFF5EA" opacity="0.38"/><circle cx="77" cy="203" r="0.8" fill="#BFF5EA" opacity="0.72"/><circle cx="328" cy="50" r="1.1" fill="#fff" opacity="0.39"/><circle cx="175" cy="340" r="1.3" fill="#fff" opacity="0.38"/><circle cx="180" cy="364" r="1.0" fill="#FFE3C0" opacity="0.35"/><circle cx="545" cy="471" r="1.0" fill="#fff" opacity="0.73"/><circle cx="331" cy="49" r="0.8" fill="#D9D0FF" opacity="0.23"/><circle cx="627" cy="220" r="0.5" fill="#FFE3C0" opacity="0.48"/><circle cx="55" cy="547" r="0.4" fill="#BFF5EA" opacity="0.22"/><circle cx="358" cy="380" r="1.0" fill="#BFF5EA" opacity="0.56"/><circle cx="263" cy="487" r="1.3" fill="#FFE3C0" opacity="0.31"/></pattern>
+  <symbol id="scene-codex" viewBox="0 0 393 600" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="sc1" cx=".5" cy=".28" r=".78"><stop offset="0" stop-color="#5F7FD8"/><stop offset=".45" stop-color="#32439A"/><stop offset="1" stop-color="#171B46"/></radialGradient><radialGradient id="sm1" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9D9FF"/><stop offset="1" stop-color="#7FA4F0"/></radialGradient></defs><path d="M0 0H393V640H0Z" fill="url(#sc1)"/><circle cx="196" cy="146" r="172" fill="#C3D3FF" opacity=".15"/><circle cx="196" cy="146" r="140" fill="url(#sm1)" opacity=".34"/><g fill="none" stroke="#DCE8FF"><circle cx="196" cy="146" r="154" stroke-width="1.4" opacity=".8"/><circle cx="196" cy="146" r="168" stroke-width="4" stroke-dasharray=".1 13.190" stroke-linecap="round" opacity=".75"/></g><path transform="translate(40 66) rotate(-8) scale(0.95)" d="M-14-9L-4 0L-14 9M2 10H16" fill="none" stroke="#DCE8FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path transform="translate(346 58) rotate(8) scale(0.95)" d="M-14-9L-4 0L-14 9M2 10H16" fill="none" stroke="#DCE8FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path transform="translate(28 188) rotate(-12) scale(0.75)" d="M-14-9L-4 0L-14 9M2 10H16" fill="none" stroke="#DCE8FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><g fill="#E4ECFF" opacity=".5"><path d="M-10 356C20 326 50 332 62 350C76 326 118 328 126 356C150 348 168 362 168 376V640H-10Z"/><path d="M403 332C380 308 350 312 340 330C324 314 292 322 290 346C270 342 254 356 256 370V640H403Z"/></g><path opacity="0.41" fill="#fff" d="M16.2 58.9Q16.8 61.8 19.7 62.4Q16.8 62.9 16.2 65.9Q15.7 62.9 12.7 62.4Q15.7 61.8 16.2 58.9Z"/><path opacity="0.98" fill="#fff" d="M326.4 221.4Q327 224.8 330.4 225.4Q327 226 326.4 229.4Q325.8 226 322.4 225.4Q325.8 224.8 326.4 221.4Z"/><path opacity="0.47" fill="#7FB4FF" d="M207.2 340.5Q208.5 347.1 215.1 348.4Q208.5 349.6 207.2 356.3Q205.9 349.6 199.3 348.4Q205.9 347.1 207.2 340.5Z"/><path opacity="0.49" fill="#7FB4FF" d="M300.1 238.1Q301 243 305.8 243.9Q301 244.8 300.1 249.7Q299.2 244.8 294.3 243.9Q299.2 243 300.1 238.1Z"/><path opacity="0.49" fill="#7FB4FF" d="M68.9 306.5Q69.6 310.2 73.3 310.9Q69.6 311.6 68.9 315.3Q68.1 311.6 64.4 310.9Q68.1 310.2 68.9 306.5Z"/><path opacity="1.00" fill="#fff" d="M223 42.4Q223.7 46.1 227.5 46.8Q223.7 47.5 223 51.3Q222.3 47.5 218.6 46.8Q222.3 46.1 223 42.4Z"/><path opacity="0.81" fill="#7FB4FF" d="M50.2 243.8Q50.8 246.9 53.8 247.5Q50.8 248 50.2 251.1Q49.6 248 46.5 247.5Q49.6 246.9 50.2 243.8Z"/><path opacity="0.48" fill="#fff" d="M114.9 251.5Q115.5 254.7 118.8 255.3Q115.5 256 114.9 259.2Q114.3 256 111.1 255.3Q114.3 254.7 114.9 251.5Z"/><path opacity="0.50" fill="#fff" d="M23.9 230.6Q24.9 235.6 30 236.6Q24.9 237.6 23.9 242.6Q23 237.6 17.9 236.6Q23 235.6 23.9 230.6Z"/><path opacity="0.76" fill="#C3D3FF" d="M231.4 226.7Q232 229.3 234.6 229.8Q232 230.3 231.4 233Q230.9 230.3 228.3 229.8Q230.9 229.3 231.4 226.7Z"/><path opacity="0.80" fill="#fff" d="M23.3 275Q23.9 278.5 27.5 279.2Q23.9 279.8 23.3 283.4Q22.6 279.8 19.1 279.2Q22.6 278.5 23.3 275Z"/><path opacity="0.80" fill="#fff" d="M312.4 169.2Q312.9 171.9 315.6 172.4Q312.9 172.9 312.4 175.6Q311.9 172.9 309.2 172.4Q311.9 171.9 312.4 169.2Z"/><path opacity="0.98" fill="#7FB4FF" d="M253.6 293.3Q254.7 298.9 260.3 299.9Q254.7 301 253.6 306.6Q252.6 301 247 299.9Q252.6 298.9 253.6 293.3Z"/><path opacity="0.81" fill="#C3D3FF" d="M29.1 174.8Q30.3 181.5 37 182.7Q30.3 184 29.1 190.7Q27.8 184 21.1 182.7Q27.8 181.5 29.1 174.8Z"/><path opacity="0.87" fill="#7FB4FF" d="M216.2 206.7Q216.9 210.4 220.5 211.1Q216.9 211.7 216.2 215.4Q215.5 211.7 211.8 211.1Q215.5 210.4 216.2 206.7Z"/><path opacity="0.58" fill="#7FB4FF" d="M291.2 163.1Q292.4 169.1 298.4 170.3Q292.4 171.5 291.2 177.5Q290 171.5 284 170.3Q290 169.1 291.2 163.1Z"/><path opacity="0.91" fill="#fff" d="M283.8 231.8Q284.4 234.9 287.6 235.5Q284.4 236.1 283.8 239.3Q283.2 236.1 280.1 235.5Q283.2 234.9 283.8 231.8Z"/><path opacity="0.65" fill="#C3D3FF" d="M187.4 240.3Q188.6 246.3 194.6 247.5Q188.6 248.6 187.4 254.7Q186.3 248.6 180.2 247.5Q186.3 246.3 187.4 240.3Z"/><path opacity="0.71" fill="#7FB4FF" d="M361.1 211Q361.5 213.2 363.8 213.6Q361.5 214.1 361.1 216.3Q360.7 214.1 358.5 213.6Q360.7 213.2 361.1 211Z"/><path opacity="0.99" fill="#C3D3FF" d="M66.7 254.1Q67.9 259.9 73.6 261Q67.9 262.1 66.7 267.9Q65.6 262.1 59.9 261Q65.6 259.9 66.7 254.1Z"/><path opacity="0.90" fill="#C3D3FF" d="M150.4 26.6Q150.9 29.3 153.6 29.8Q150.9 30.3 150.4 32.9Q149.9 30.3 147.3 29.8Q149.9 29.3 150.4 26.6Z"/><path opacity="0.63" fill="#fff" d="M22.3 273.6Q23.2 278.2 27.8 279.1Q23.2 280 22.3 284.6Q21.4 280 16.8 279.1Q21.4 278.2 22.3 273.6Z"/><path opacity="0.47" fill="#7FB4FF" d="M219.2 217.7Q220.2 223.1 225.5 224.1Q220.2 225.1 219.2 230.5Q218.1 225.1 212.8 224.1Q218.1 223.1 219.2 217.7Z"/><path opacity="0.43" fill="#fff" d="M318.2 115.1Q318.9 119 322.8 119.7Q318.9 120.4 318.2 124.3Q317.4 120.4 313.6 119.7Q317.4 119 318.2 115.1Z"/></symbol>
+  <symbol id="scene-claude" viewBox="0 0 393 600" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="sc2" cx=".5" cy=".28" r=".8"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".4" stop-color="#A9592F"/><stop offset="1" stop-color="#291530"/></radialGradient><linearGradient id="sb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".6"/><stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/></linearGradient></defs><path d="M0 0H393V640H0Z" fill="url(#sc2)"/><path transform="rotate(-62 196 -60)" d="M186-60L160 480H232L206-60Z" fill="url(#sb2)" opacity=".3"/><path transform="rotate(-40 196 -60)" d="M186-60L160 480H232L206-60Z" fill="url(#sb2)" opacity=".3"/><path transform="rotate(-20 196 -60)" d="M186-60L160 480H232L206-60Z" fill="url(#sb2)" opacity=".3"/><path transform="rotate(20 196 -60)" d="M186-60L160 480H232L206-60Z" fill="url(#sb2)" opacity=".3"/><path transform="rotate(40 196 -60)" d="M186-60L160 480H232L206-60Z" fill="url(#sb2)" opacity=".3"/><path transform="rotate(62 196 -60)" d="M186-60L160 480H232L206-60Z" fill="url(#sb2)" opacity=".3"/><circle cx="196" cy="140" r="96" fill="#FFF0CF" opacity=".55"/><g opacity=".75"><g transform="translate(196 140) rotate(8) scale(1)"><path transform="rotate(0)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(15)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(30)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(45)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(60)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(75)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(90)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(105)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(120)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(135)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(150)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(165)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(180)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(195)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(210)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(225)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(240)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(255)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(270)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(285)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(300)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(315)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(330)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -186C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><path transform="rotate(345)" d="M0 -63.2C-8.4 -93 -12.6 -160 0 -160C12.6 -160 8.4 -93 0 -63.2Z" fill="#FFDFA0"/><circle r="33.5" fill="#FFDFA0"/></g></g><g fill="none" stroke="#FFE7B4"><circle cx="196" cy="140" r="112" stroke-width="2"/><circle cx="196" cy="140" r="194" stroke-width="1.4"/><circle cx="196" cy="140" r="203" stroke-width="4" stroke-dasharray=".1 13.280" stroke-linecap="round"/></g><g fill="none" stroke="#FFE2A0" stroke-width="2.2" opacity=".5"><path d="M10 640V290C10 240 34 212 46 200C58 212 82 240 82 290V640M311 640V290C311 240 335 212 347 200C359 212 383 240 383 290V640"/><path d="M22 640V294C22 254 38 230 46 220C54 230 70 254 70 294V640M323 640V294C323 254 339 230 347 220C355 230 371 254 371 294V640" stroke-width="1"/></g><path opacity="0.44" fill="#FFDB8C" d="M18.3 63.5Q18.9 66.7 22 67.3Q18.9 67.9 18.3 71.1Q17.7 67.9 14.5 67.3Q17.7 66.7 18.3 63.5Z"/><path opacity="0.67" fill="#FFDB8C" d="M252.9 86.9Q253.7 91.2 258 92Q253.7 92.8 252.9 97.1Q252 92.8 247.8 92Q252 91.2 252.9 86.9Z"/><path opacity="0.82" fill="#FFF3CF" d="M123.7 83.1Q124.6 87.9 129.3 88.8Q124.6 89.7 123.7 94.5Q122.8 89.7 118 88.8Q122.8 87.9 123.7 83.1Z"/><path opacity="0.47" fill="#FFF3CF" d="M324.6 173.9Q325.3 177.7 329.1 178.4Q325.3 179.1 324.6 182.9Q323.9 179.1 320.1 178.4Q323.9 177.7 324.6 173.9Z"/><path opacity="0.83" fill="#FFF3CF" d="M174.2 199.9Q175.4 205.8 181.3 206.9Q175.4 208.1 174.2 214Q173.1 208.1 167.2 206.9Q173.1 205.8 174.2 199.9Z"/><path opacity="0.77" fill="#FFF3CF" d="M187.5 318.4Q188.3 322.8 192.7 323.6Q188.3 324.5 187.5 328.9Q186.7 324.5 182.3 323.6Q186.7 322.8 187.5 318.4Z"/><path opacity="0.75" fill="#FFF3CF" d="M279.7 15.1Q280.7 20.4 286 21.4Q280.7 22.4 279.7 27.8Q278.6 22.4 273.3 21.4Q278.6 20.4 279.7 15.1Z"/><path opacity="0.90" fill="#FFDB8C" d="M179.8 266.4Q180.3 269.2 183.1 269.8Q180.3 270.3 179.8 273.1Q179.3 270.3 176.5 269.8Q179.3 269.2 179.8 266.4Z"/><path opacity="0.51" fill="#FFDB8C" d="M46.3 238.3Q47.5 244.9 54.1 246.1Q47.5 247.4 46.3 254Q45 247.4 38.4 246.1Q45 244.9 46.3 238.3Z"/><path opacity="0.76" fill="#FFDB8C" d="M170.8 289.7Q172 296.1 178.5 297.3Q172 298.5 170.8 304.9Q169.6 298.5 163.2 297.3Q169.6 296.1 170.8 289.7Z"/><path opacity="0.68" fill="#FFF3CF" d="M52.6 81.3Q53.1 83.8 55.7 84.3Q53.1 84.8 52.6 87.4Q52.2 84.8 49.6 84.3Q52.2 83.8 52.6 81.3Z"/><path opacity="0.44" fill="#FFF3CF" d="M63.3 175.5Q64.1 179.4 68 180.2Q64.1 180.9 63.3 184.9Q62.6 180.9 58.6 180.2Q62.6 179.4 63.3 175.5Z"/><path opacity="0.51" fill="#FFDB8C" d="M345.7 288.9Q346.4 292.3 349.8 292.9Q346.4 293.6 345.7 297Q345.1 293.6 341.6 292.9Q345.1 292.3 345.7 288.9Z"/><path opacity="0.57" fill="#FFF3CF" d="M223.3 120.5Q224.5 127.2 231.2 128.4Q224.5 129.7 223.3 136.4Q222 129.7 215.3 128.4Q222 127.2 223.3 120.5Z"/><path opacity="0.52" fill="#FFDB8C" d="M119.7 332.6Q120.3 335.7 123.4 336.3Q120.3 336.9 119.7 340.1Q119.1 336.9 115.9 336.3Q119.1 335.7 119.7 332.6Z"/><path opacity="0.70" fill="#FFDB8C" d="M230 97.8Q231.1 103.2 236.5 104.2Q231.1 105.3 230 110.7Q229 105.3 223.6 104.2Q229 103.2 230 97.8Z"/><path opacity="0.73" fill="#FFF3CF" d="M34.6 40.5Q35 42.7 37.2 43.1Q35 43.5 34.6 45.6Q34.2 43.5 32 43.1Q34.2 42.7 34.6 40.5Z"/><path opacity="0.93" fill="#FFDB8C" d="M116.1 140.1Q117.1 145 122 146Q117.1 146.9 116.1 151.9Q115.2 146.9 110.3 146Q115.2 145 116.1 140.1Z"/><path opacity="0.96" fill="#FFF3CF" d="M163 176.2Q164.2 182.4 170.3 183.5Q164.2 184.7 163 190.9Q161.8 184.7 155.6 183.5Q161.8 182.4 163 176.2Z"/><path opacity="0.68" fill="#FFF3CF" d="M53.7 231.6Q54.5 235.5 58.4 236.3Q54.5 237.1 53.7 241Q53 237.1 49 236.3Q53 235.5 53.7 231.6Z"/><path opacity="0.96" fill="#FFF3CF" d="M97 153.7Q98 158.9 103.2 159.9Q98 160.9 97 166.1Q96 160.9 90.8 159.9Q96 158.9 97 153.7Z"/><path opacity="0.75" fill="#FFF3CF" d="M250.2 150.4Q251 154.9 255.5 155.7Q251 156.6 250.2 161.1Q249.3 156.6 244.8 155.7Q249.3 154.9 250.2 150.4Z"/><path opacity="0.81" fill="#FFDB8C" d="M258.9 188Q260.1 194.2 266.3 195.4Q260.1 196.6 258.9 202.7Q257.8 196.6 251.6 195.4Q257.8 194.2 258.9 188Z"/><path opacity="0.78" fill="#FFF3CF" d="M81.3 212.3Q82 216 85.7 216.7Q82 217.4 81.3 221.1Q80.6 217.4 76.9 216.7Q80.6 216 81.3 212.3Z"/></symbol>
+  <symbol id="scene-grok" viewBox="0 0 393 600" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="sc3" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#C23A4E"/><stop offset=".4" stop-color="#64183A"/><stop offset="1" stop-color="#170E24"/></radialGradient><radialGradient id="sm3" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".5" stop-color="#F0705F"/><stop offset="1" stop-color="#A31A3C"/></radialGradient></defs><path d="M0 0H393V640H0Z" fill="url(#sc3)"/><circle cx="196" cy="150" r="172" fill="#FF5A6A" opacity=".18"/><circle cx="196" cy="150" r="142" fill="url(#sm3)"/><g fill="#8E1530" opacity=".28"><circle cx="240" cy="50" r="13"/><circle cx="300" cy="190" r="20"/><circle cx="96" cy="196" r="15"/></g><g fill="none" stroke="#F2C76E"><circle cx="196" cy="150" r="158" stroke-width="5"/><circle cx="196" cy="150" r="170" stroke-width="1.4"/><path d="M30 316L362-16" stroke-width="7" stroke-linecap="round" opacity=".9"/></g><g fill="#140C1E"><path d="M0 640V330L12 298L24 330V360H40V326L54 276L68 326V370H86V348L98 320L110 348V640ZM393 640V322L381 288L369 322V356H352V320L338 268L324 320V366H306V344L294 316L282 344V640Z"/></g><path transform="translate(52 252) scale(0.8)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#1B0C1A"/><path transform="translate(340 226) scale(0.8)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#1B0C1A"/><path transform="translate(350 56) scale(0.6)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#1B0C1A"/><path transform="translate(306 24) scale(0.5)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#1B0C1A"/><path opacity="0.47" fill="#FFD0C4" d="M332.2 295.4Q333.4 302.1 340.2 303.4Q333.4 304.7 332.2 311.4Q330.9 304.7 324.2 303.4Q330.9 302.1 332.2 295.4Z"/><path opacity="0.68" fill="#F2C76E" d="M119.6 320.5Q120.7 326.4 126.6 327.6Q120.7 328.7 119.6 334.6Q118.5 328.7 112.5 327.6Q118.5 326.4 119.6 320.5Z"/><path opacity="0.75" fill="#FFD0C4" d="M32.5 36.8Q33.4 41.5 38.1 42.3Q33.4 43.2 32.5 47.8Q31.7 43.2 27 42.3Q31.7 41.5 32.5 36.8Z"/><path opacity="0.64" fill="#FF9AA6" d="M75.5 197.5Q76.2 201.4 80.2 202.2Q76.2 202.9 75.5 206.9Q74.7 202.9 70.7 202.2Q74.7 201.4 75.5 197.5Z"/><path opacity="0.90" fill="#FFD0C4" d="M227.9 283.4Q228.5 286.8 231.9 287.5Q228.5 288.1 227.9 291.5Q227.2 288.1 223.8 287.5Q227.2 286.8 227.9 283.4Z"/><path opacity="0.96" fill="#FFD0C4" d="M188.2 169Q189 173.2 193.1 174Q189 174.8 188.2 178.9Q187.4 174.8 183.3 174Q187.4 173.2 188.2 169Z"/><path opacity="0.58" fill="#FF9AA6" d="M130.2 334.5Q130.6 336.7 132.8 337.1Q130.6 337.5 130.2 339.7Q129.8 337.5 127.6 337.1Q129.8 336.7 130.2 334.5Z"/><path opacity="0.84" fill="#F2C76E" d="M330.3 285.7Q331 289.4 334.8 290.2Q331 290.9 330.3 294.6Q329.6 290.9 325.9 290.2Q329.6 289.4 330.3 285.7Z"/><path opacity="0.88" fill="#FF9AA6" d="M353.7 300.8Q354.8 306.5 360.5 307.5Q354.8 308.6 353.7 314.3Q352.6 308.6 347 307.5Q352.6 306.5 353.7 300.8Z"/><path opacity="0.77" fill="#FFD0C4" d="M58.9 181.2Q59.9 186.3 65 187.3Q59.9 188.3 58.9 193.4Q57.9 188.3 52.8 187.3Q57.9 186.3 58.9 181.2Z"/><path opacity="0.99" fill="#FF9AA6" d="M298.8 65.1Q299.2 67.5 301.7 67.9Q299.2 68.4 298.8 70.8Q298.3 68.4 295.9 67.9Q298.3 67.5 298.8 65.1Z"/><path opacity="0.52" fill="#F2C76E" d="M314.2 307.9Q315.4 314.1 321.5 315.2Q315.4 316.4 314.2 322.5Q313 316.4 306.9 315.2Q313 314.1 314.2 307.9Z"/><path opacity="0.61" fill="#FF9AA6" d="M236.5 336.7Q237.3 341.3 242 342.2Q237.3 343.1 236.5 347.8Q235.6 343.1 230.9 342.2Q235.6 341.3 236.5 336.7Z"/><path opacity="0.43" fill="#FF9AA6" d="M38.6 172.8Q39.5 177.4 44.1 178.3Q39.5 179.1 38.6 183.8Q37.7 179.1 33.1 178.3Q37.7 177.4 38.6 172.8Z"/><path opacity="0.63" fill="#FFD0C4" d="M275.2 182.7Q276.2 187.8 281.3 188.8Q276.2 189.8 275.2 194.9Q274.2 189.8 269.1 188.8Q274.2 187.8 275.2 182.7Z"/><path opacity="0.54" fill="#F2C76E" d="M63 19.8Q63.8 24 68 24.8Q63.8 25.6 63 29.8Q62.2 25.6 58 24.8Q62.2 24 63 19.8Z"/><path opacity="0.65" fill="#FFD0C4" d="M240.3 301.7Q241.5 308 247.8 309.2Q241.5 310.4 240.3 316.7Q239.2 310.4 232.9 309.2Q239.2 308 240.3 301.7Z"/><path opacity="0.51" fill="#FF9AA6" d="M268.1 321.8Q268.7 325.2 272.1 325.9Q268.7 326.5 268.1 329.9Q267.4 326.5 264 325.9Q267.4 325.2 268.1 321.8Z"/><path opacity="0.79" fill="#F2C76E" d="M352.1 183.5Q352.7 186.8 356 187.4Q352.7 188.1 352.1 191.4Q351.4 188.1 348.1 187.4Q351.4 186.8 352.1 183.5Z"/><path opacity="0.73" fill="#F2C76E" d="M327.5 184.2Q328 186.4 330.2 186.8Q328 187.3 327.5 189.5Q327.1 187.3 324.9 186.8Q327.1 186.4 327.5 184.2Z"/><path opacity="0.70" fill="#FFD0C4" d="M278.6 37.5Q279.5 42.3 284.2 43.2Q279.5 44.1 278.6 48.8Q277.7 44.1 272.9 43.2Q277.7 42.3 278.6 37.5Z"/><path opacity="0.67" fill="#FF9AA6" d="M285.3 171.7Q286 175.6 290 176.3Q286 177.1 285.3 181Q284.5 177.1 280.6 176.3Q284.5 175.6 285.3 171.7Z"/></symbol>
+  <symbol id="scene-gemini" viewBox="0 0 393 600" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="sc4" cx=".5" cy=".26" r=".82"><stop offset="0" stop-color="#8B79FF"/><stop offset=".42" stop-color="#4A32A6"/><stop offset="1" stop-color="#160F3A"/></radialGradient><linearGradient id="sm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset=".45" stop-color="#7C6CFF"/><stop offset=".78" stop-color="#D96BFF"/><stop offset="1" stop-color="#FFC46B"/></linearGradient><radialGradient id="sg4"><stop offset="0" stop-color="#E9A6FF" stop-opacity=".75"/><stop offset="1" stop-color="#D96BFF" stop-opacity="0"/></radialGradient></defs><path d="M0 0H393V640H0Z" fill="url(#sc4)"/><ellipse cx="330" cy="300" rx="190" ry="130" fill="url(#sg4)" opacity=".5"/><ellipse cx="40" cy="70" rx="150" ry="110" fill="#60A5FA" opacity=".2"/><g fill="none" stroke-linecap="round" stroke-width="1.5"><path d="M288 150A92 92 0 0 1 181.3 240.8M310.5 186.1A120 120 0 0 1 250.3 257M147.5 40.2A120 120 0 0 1 222.6 33M322.7 193.6A134 134 0 0 1 233.2 278.7M151.1 291A148 148 0 0 1 55.4 196.2M49.8 127A148 148 0 0 1 120.1 23M201.7 2.1A148 148 0 0 1 342.7 169.8M334.9 201.2A148 148 0 0 1 233.7 293.1M342.6 219A162 162 0 0 1 169 309.7M297.9 24A162 162 0 0 1 336.2 68.8M348.5 95.3A162 162 0 0 1 352.7 191.1M60.5 262.4A176 176 0 0 1 100.7 2M371.8 141A176 176 0 0 1 261.1 313.5M236 335.7A190 190 0 0 1 98.7 313.2M20.6 77A190 190 0 0 1 181 -39.4M204.4 353.8A204 204 0 0 1 31.5 270.6M-8 152.3A204 204 0 0 1 75 -14.3M-21.4 166.1A218 218 0 0 1 214 -67.3M328.3 340.6A232 232 0 0 1 190.4 381.9M12.1 8.5A232 232 0 0 1 191 -81.9M266.3 -71.1A232 232 0 0 1 426.8 126.8M-18.8 30.1A246 246 0 0 1 359.4 -33.9M425.9 62.5A246 246 0 0 1 313.6 366.1M452.7 191.6A260 260 0 0 1 399.3 312M300.9 387.9A260 260 0 0 1 -57.9 206.1M-63.5 133.5A260 260 0 0 1 158.5 -107.3M380.3 352.7A274 274 0 0 1 276 412.1M-58.5 251.6A274 274 0 0 1 -66.9 72.9M226.8 -122.3A274 274 0 0 1 450.2 252.3M484 152.4A288 288 0 0 1 464.8 253.5M261.7 -130.4A288 288 0 0 1 479.6 99.9M492.2 208.9A302 302 0 0 1 405 368M-120 145A316 316 0 0 1 -40.9 -59.1M478.8 320A330 330 0 0 1 82.7 460M325.1 -153.7A330 330 0 0 1 505.2 34.6M524 113.3A330 330 0 0 1 505.1 265.6M294.1 479.7A344 344 0 0 1 115.5 484.5M-56 384.2A344 344 0 0 1 -107.7 -11.5M546.8 221.3A358 358 0 0 1 487.7 357.6M361.8 467.3A358 358 0 0 1 109.3 497.3M537.9 43.7A358 358 0 0 1 553.9 156.2M-175.8 136.9A372 372 0 0 1 261.2 -216.2M440.2 -130.6A372 372 0 0 1 554.2 49.8M540.8 289.6A372 372 0 0 1 450 421.8" stroke="#C9BBFF" opacity="0.42"/><path d="M136.4 220.1A92 92 0 0 1 107.7 124.3M274.5 102.1A92 92 0 0 1 286.5 133.3M233.7 50.9A106 106 0 0 1 297.3 118.8M76 149.5A120 120 0 0 1 109.4 67M181.2 283.2A134 134 0 0 1 86.3 226.9M68.6 191.5A134 134 0 0 1 172.6 18.1M238.4 22.9A134 134 0 0 1 329.8 157M230.2 322.6A176 176 0 0 1 109.9 303.5M193.7 -54A204 204 0 0 1 384.4 71.7M397.6 181.2A204 204 0 0 1 305.2 322.3M77.6 349.5A232 232 0 0 1 -34.9 127.5M422.1 201.8A232 232 0 0 1 360.8 313.3M-43.9 17.6A274 274 0 0 1 113.1 -111.1M3.2 417.8A330 330 0 0 1 -120.5 56.6M-45.3 414.5A358 358 0 0 1 -68.9 -90.8M-13.9 -140A358 358 0 0 1 442.5 -109.6" stroke="#8FB8FF" opacity="0.5"/><path d="M134.7 81.4A92 92 0 0 1 234.7 66.5M301.4 161.4A106 106 0 0 1 205.2 255.6M145.5 243.2A106 106 0 0 1 105.1 204.5M90 151.7A106 106 0 0 1 167.6 47.9M129 -12.8A176 176 0 0 1 366.9 107.9M36.2 252.7A190 190 0 0 1 7.9 177M266.8 -56.2A218 218 0 0 1 411.7 118.7M327.9 -74.1A260 260 0 0 1 455.6 135.8M96.7 405.4A274 274 0 0 1 -26.8 309.5M422.7 327.6A288 288 0 0 1 -16.5 344.4M361.8 402.4A302 302 0 0 1 20.5 395.8M223.9 -150.7A302 302 0 0 1 465.1 12.9M130.1 -159.1A316 316 0 0 1 503.6 77.8M504.6 218.2A316 316 0 0 1 301 448M-14.8 -103.9A330 330 0 0 1 249.9 -175.6M-35.1 -104.8A344 344 0 0 1 413.8 -116.3M511.3 12.6A344 344 0 0 1 535.5 205.7" stroke="#F0A8FF" opacity="0.5"/><path d="M174.6 268.1A120 120 0 0 1 78.5 174.5M262.4 50A120 120 0 0 1 315.2 135.8M39.3 109.1A162 162 0 0 1 253.4 -1.5M297 -10.9A190 190 0 0 1 365.9 64.9M373 277.3A218 218 0 0 1 27.9 288.8M-75.3 246.7A288 288 0 0 1 116.2 -126.7M-75.4 282.6A302 302 0 0 1 30.1 -102.3M244.5 462.3A316 316 0 0 1 -108.7 233.6M519.6 266.6A344 344 0 0 1 377.8 442M168.1 521A372 372 0 0 1 -129 331" stroke="#FFD58A" opacity="0.62"/><path d="M98.7 279.5A162 162 0 0 1 45 208.6M379.3 100.1A190 190 0 0 1 269.2 325.4M202.2 395.9A246 246 0 0 1 -50 152.8" stroke="#FFFFFF" opacity="0.6"/></g><path d="M196 -38Q233.6 112.4 384 150Q233.6 187.6 196 338Q158.4 187.6 8 150Q158.4 112.4 196 -38Z" fill="url(#sm4)" opacity=".62"/><path d="M196 -38Q233.6 112.4 384 150Q233.6 187.6 196 338Q158.4 187.6 8 150Q158.4 112.4 196 -38Z" fill="none" stroke="#FFE2A6" stroke-width="1.6" opacity=".85"/><circle cx="196" cy="150" r="118" fill="none" stroke="#FFD58A" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M330 353.7Q330.7 357.6 334.6 358.4Q330.7 359.1 330 363Q329.2 359.1 325.3 358.4Q329.2 357.6 330 353.7ZM87.6 18.9Q88.5 23.8 93.4 24.7Q88.5 25.7 87.6 30.5Q86.6 25.7 81.8 24.7Q86.6 23.8 87.6 18.9ZM217.9 60Q218.7 64.2 222.9 65Q218.7 65.8 217.9 69.9Q217.2 65.8 213 65Q217.2 64.2 217.9 60ZM32 40.9Q33.1 46.6 38.8 47.7Q33.1 48.7 32 54.4Q30.9 48.7 25.2 47.7Q30.9 46.6 32 40.9ZM184.9 297.6Q186.1 303.8 192.3 304.9Q186.1 306.1 184.9 312.3Q183.8 306.1 177.6 304.9Q183.8 303.8 184.9 297.6ZM200.4 260.8Q201.2 265.3 205.7 266.1Q201.2 267 200.4 271.5Q199.5 267 195.1 266.1Q199.5 265.3 200.4 260.8ZM363.3 263.5Q364.3 269.1 369.9 270.1Q364.3 271.2 363.3 276.8Q362.2 271.2 356.7 270.1Q362.2 269.1 363.3 263.5ZM305.8 72.2Q306.3 75.1 309.2 75.6Q306.3 76.2 305.8 79Q305.2 76.2 302.4 75.6Q305.2 75.1 305.8 72.2ZM278.3 241.2Q279.2 245.9 283.9 246.8Q279.2 247.7 278.3 252.4Q277.4 247.7 272.7 246.8Q277.4 245.9 278.3 241.2ZM60 34.4Q60.6 37.3 63.5 37.9Q60.6 38.4 60 41.4Q59.5 38.4 56.5 37.9Q59.5 37.3 60 34.4ZM143.9 133.9Q144.5 137.4 148.1 138.1Q144.5 138.7 143.9 142.3Q143.2 138.7 139.7 138.1Q143.2 137.4 143.9 133.9ZM247 55.8Q247.5 58.6 250.3 59.2Q247.5 59.7 247 62.5Q246.5 59.7 243.7 59.2Q246.5 58.6 247 55.8Z" fill="#fff" opacity=".9"/><path d="M189.6 92.3Q190.2 95.1 193 95.6Q190.2 96.2 189.6 99Q189.1 96.2 186.3 95.6Q189.1 95.1 189.6 92.3ZM237.4 353.9Q238.6 360.3 245.1 361.5Q238.6 362.7 237.4 369.1Q236.2 362.7 229.8 361.5Q236.2 360.3 237.4 353.9ZM212.7 147.3Q213.6 152.3 218.6 153.3Q213.6 154.3 212.7 159.3Q211.7 154.3 206.7 153.3Q211.7 152.3 212.7 147.3Z" fill="#FFCB6B"/></symbol>
+  <symbol id="knob-codex" viewBox="-20 -20 40 40"><g transform="translate(0 -1) rotate(0) scale(0.62)"><path d="M16.4 -12.2A10.6 10.6 0 0 1 20.5 4.3A10.6 10.6 0 0 1 9.1 17.6A10.6 10.6 0 0 1 -9.1 17.6A10.6 10.6 0 0 1 -20.5 4.3A10.6 10.6 0 0 1 -16.4 -12.2A10.6 10.6 0 0 1 0 -19.5A10.6 10.6 0 0 1 16.4 -12.2Z" fill="#8FA9F2" transform="translate(1.5 3)" opacity=".45"/><path d="M16.4 -12.2A10.6 10.6 0 0 1 20.5 4.3A10.6 10.6 0 0 1 9.1 17.6A10.6 10.6 0 0 1 -9.1 17.6A10.6 10.6 0 0 1 -20.5 4.3A10.6 10.6 0 0 1 -16.4 -12.2A10.6 10.6 0 0 1 0 -19.5A10.6 10.6 0 0 1 16.4 -12.2Z" fill="#A9BFFA" stroke="#5B6FC4" stroke-width="1.8" stroke-linejoin="round"/><path d="M-21 6C-14 17 8 22 21 7C24 16 14 25 0 24C-14 24-22 16-21 6Z" fill="#8AA3F0" opacity=".7"/><path d="M-17-10C-13-18-6-20 0-19" fill="none" stroke="#DCE6FF" stroke-width="3" stroke-linecap="round"/><path d="M-11-9L-3-1.5L-11 6M2 8H12" fill="none" stroke="#fff" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+  <symbol id="knob-claude" viewBox="-20 -20 40 40"><g transform="translate(0 0) rotate(0) scale(1)"><g transform="rotate(0)"><path d="M0 -3C-3.8 -7.6 -3.6 -15.2 0 -19C3.6 -15.2 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -14.8 0 -17.5Z" fill="#FFB074"/></g><g transform="rotate(32.7)"><path d="M0 -3C-3.8 -7.6 -3.6 -13.4 0 -16.7C3.6 -13.4 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -13 0 -15.4Z" fill="#FFB074"/></g><g transform="rotate(65.5)"><path d="M0 -3C-3.8 -7.6 -3.6 -15.2 0 -19C3.6 -15.2 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -14.8 0 -17.5Z" fill="#FFB074"/></g><g transform="rotate(98.2)"><path d="M0 -3C-3.8 -7.6 -3.6 -13.4 0 -16.7C3.6 -13.4 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -13 0 -15.4Z" fill="#FFB074"/></g><g transform="rotate(130.9)"><path d="M0 -3C-3.8 -7.6 -3.6 -15.2 0 -19C3.6 -15.2 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -14.8 0 -17.5Z" fill="#FFB074"/></g><g transform="rotate(163.6)"><path d="M0 -3C-3.8 -7.6 -3.6 -13.4 0 -16.7C3.6 -13.4 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -13 0 -15.4Z" fill="#FFB074"/></g><g transform="rotate(196.4)"><path d="M0 -3C-3.8 -7.6 -3.6 -15.2 0 -19C3.6 -15.2 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -14.8 0 -17.5Z" fill="#FFB074"/></g><g transform="rotate(229.1)"><path d="M0 -3C-3.8 -7.6 -3.6 -13.4 0 -16.7C3.6 -13.4 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -13 0 -15.4Z" fill="#FFB074"/></g><g transform="rotate(261.8)"><path d="M0 -3C-3.8 -7.6 -3.6 -15.2 0 -19C3.6 -15.2 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -14.8 0 -17.5Z" fill="#FFB074"/></g><g transform="rotate(294.5)"><path d="M0 -3C-3.8 -7.6 -3.6 -13.4 0 -16.7C3.6 -13.4 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -13 0 -15.4Z" fill="#FFB074"/></g><g transform="rotate(327.3)"><path d="M0 -3C-3.8 -7.6 -3.6 -15.2 0 -19C3.6 -15.2 3.8 -7.6 0 -3Z" fill="#E9692F" stroke="#7A2C10" stroke-width="1.5" stroke-linejoin="round"/><path d="M-0.3 -5.7C-2.7 -9.5 -2.3 -14.8 0 -17.5Z" fill="#FFB074"/></g><g transform="rotate(-18)"><ellipse rx="6.1" ry="7.2" fill="#D98A3E" stroke="#7A2C10" stroke-width="1.5"/><ellipse cx="-0.6" cy="-0.9" rx="4.1" ry="4.7" fill="#F6C27A"/><ellipse cx="-1.3" cy="-2.3" rx="1.7" ry="1.8" fill="#FFF3D6"/></g></g></symbol>
+  <symbol id="knob-grok" viewBox="-20 -20 40 40"><g fill="#8F1D3A" stroke="#2A1118" stroke-width="1.6" stroke-linejoin="round"><path d="M7-6C11-13 16-14 20-13C18-10 19-7 21-3C17-4 16-2 15 1C13-1 10-1 8 2Z"/><path d="M-7-6C-11-13-16-14-20-13C-18-10-19-7-21-3C-17-4-16-2-15 1C-13-1-10-1-8 2Z"/></g><g transform="translate(0 0) rotate(0) scale(1)"><circle r="11.5" fill="#E2AE5C" stroke="#2A1118" stroke-width="1.5"/><circle r="8.3" fill="#1D1119" stroke="#2A1118" stroke-width="0.9"/><path d="M-8.3 -5.5A10 10 0 0 1 3.5 -9.3" fill="none" stroke="#FFE7B0" stroke-width="1.5" stroke-linecap="round"/><circle r="3.5" fill="#E2AE5C"/><path d="M-11.7 12.4L11.7 -12.4" stroke="#2A1118" stroke-width="4.8" stroke-linecap="round"/><path d="M-11.7 12.4L11.7 -12.4" stroke="#E2AE5C" stroke-width="2.8" stroke-linecap="round"/><path d="M-10.3 10.4L10.9 -12.1" stroke="#FFE7B0" stroke-width="0.9" stroke-linecap="round"/></g></symbol>
+  <symbol id="knob-gemini" viewBox="-20 -20 40 40"><g transform="scale(.94)"><path d="M0-18L4.6-4.6L18 0L4.6 4.6L0 18L-4.6 4.6L-18 0L-4.6-4.6Z" fill="#7C6CFF" stroke="#8A5A12" stroke-width="4.4" stroke-linejoin="round"/><path d="M0-18L4.6-4.6L18 0L4.6 4.6L0 18L-4.6 4.6L-18 0L-4.6-4.6Z" fill="none" stroke="#FFC95E" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-18L4.6-4.6L0 0Z" fill="#8FB8FF"/><path d="M18 0L4.6 4.6L0 0L4.6-4.6Z" fill="#7C6CFF"/><path d="M0 18L-4.6 4.6L0 0L4.6 4.6Z" fill="#D96BFF"/><path d="M-18 0L-4.6-4.6L0 0L-4.6 4.6Z" fill="#B9A8FF"/><path d="M0-18L-4.6-4.6L0 0Z" fill="#EDE7FF"/><circle r="2.6" fill="#FFF3CF"/></g></symbol>
+  <!-- 角色动画图形：名称带引擎的是角色专属，其余由各引擎共用并跟随 currentColor。 -->
+  <defs><linearGradient id="fx-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC25E"/><stop offset="1" stop-color="#F28A4C"/></linearGradient><linearGradient id="fx-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB074"/><stop offset="1" stop-color="#E9692F"/></linearGradient><linearGradient id="fx-g3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".45" stop-color="#FFDB8C"/><stop offset="1" stop-color="#E08A2E"/></linearGradient></defs>
+  <symbol id="fx-star" viewBox="-10 -10 20 20"><path fill="currentColor" d="M0 -9.6q1 8.6 9.6 9.6q-8.6 1 -9.6 9.6q-1 -8.6 -9.6 -9.6q8.6 -1 9.6 -9.6Z"/></symbol>
+  <symbol id="fx-code" viewBox="-12 -9 24 18"><path d="M-5-5L-10 0L-5 5M5-5L10 0L5 5M2-7L-2 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="fx-brace" viewBox="-11 -10 22 20"><path d="M-4-8C-9-8-5-1-9 0C-5 1-9 8-4 8M4-8C9-8 5-1 9 0C5 1 9 8 4 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle r="1.8" fill="currentColor"/></symbol>
+  <symbol id="fx-ribbon" viewBox="-7 -15 14 30"><path d="M-3-13C8-9 5-3-1 0C-8 4-5 9 4 13" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/><path d="M-3-13C4-10.5 5-7 3.5-4M-3.5 3C-5 6-3 9 0 11" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="fx-claude-petal" viewBox="-7 -11 14 22"><path d="M0 10C-6.5 4-6-5 0-10C6-5 6.5 4 0 10Z" fill="url(#fx-g2)" stroke="#B5461A" stroke-width=".9"/><path d="M-1 6C-3.5 1-2.5-4 0-7.5Z" fill="#FFE0B8" opacity=".9"/></symbol>
+  <symbol id="fx-claude-page" viewBox="-12 -14 24 28"><path d="M-10-10Q0-14 10-10V11Q0 7-10 11Z" fill="#FFF8E6" stroke="#E0952F" stroke-width="1.6" stroke-linejoin="round"/><path d="M-6 2.5Q0 .5 6 2.5M-6 6Q0 4 6 6" fill="none" stroke="#F0B25A" stroke-width="1.4" stroke-linecap="round"/><circle cy="-4.5" r="2" fill="#F28A4C"/><path d="M0-9.4V-7.8M0-1.2V.4M-4.9-4.5H-3.3M3.3-4.5H4.9M-3.5-8L-2.3-6.8M3.5-8L2.3-6.8" stroke="#F28A4C" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="fx-claude-quill" viewBox="-4 -52 48 56"><path d="M6.5-10C3.5-17 5-23 8-28L11-26C10-31 13-37 17-41L19-38C20-44 29-50 42-51C42-46 41-42 38-39C35-33 31-27 26-23C20-17 13-12 6.5-10ZM0 0L7-10" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M6.5-10C3.5-17 5-23 8-28L11-26C10-31 13-37 17-41L19-38C20-44 29-50 42-51C42-46 41-42 38-39C35-33 31-27 26-23C20-17 13-12 6.5-10Z" fill="url(#fx-g3)" stroke="#B9691C" stroke-width="1.3" stroke-linejoin="round"/><path d="M12-14.5L10-20M17-19.5L15.5-27M22-25L21-33M27-31L27-39M15-16.5L22-17.5M20-22L28-23.5M25-28L33-30M30-34L37-36.5" fill="none" stroke="#C98432" stroke-width=".9" stroke-linecap="round" opacity=".8"/><path d="M0 0C6-9 18-24 40-49" fill="none" stroke="#8A4A12" stroke-width="1.5" stroke-linecap="round"/><path d="M-.5 1L2-6L5.5-3.5Z" fill="#5C2B0C"/></symbol>
+  <symbol id="fx-claude-corona" viewBox="-100 -100 200 200"><g fill="url(#fx-g1)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path transform="rotate(0)" d="M0-42C-10-54-9.5-72.2 0-86C9.5-72.2 10-54 0-42Z"/><path transform="rotate(30)" d="M0-42C-10-54-9.5-65.5 0-78C9.5-65.5 10-54 0-42Z"/><path transform="rotate(60)" d="M0-42C-10-54-9.5-72.2 0-86C9.5-72.2 10-54 0-42Z"/><path transform="rotate(90)" d="M0-42C-10-54-9.5-65.5 0-78C9.5-65.5 10-54 0-42Z"/><path transform="rotate(120)" d="M0-42C-10-54-9.5-72.2 0-86C9.5-72.2 10-54 0-42Z"/><path transform="rotate(150)" d="M0-42C-10-54-9.5-65.5 0-78C9.5-65.5 10-54 0-42Z"/><path transform="rotate(180)" d="M0-42C-10-54-9.5-72.2 0-86C9.5-72.2 10-54 0-42Z"/><path transform="rotate(210)" d="M0-42C-10-54-9.5-65.5 0-78C9.5-65.5 10-54 0-42Z"/><path transform="rotate(240)" d="M0-42C-10-54-9.5-72.2 0-86C9.5-72.2 10-54 0-42Z"/><path transform="rotate(270)" d="M0-42C-10-54-9.5-65.5 0-78C9.5-65.5 10-54 0-42Z"/><path transform="rotate(300)" d="M0-42C-10-54-9.5-72.2 0-86C9.5-72.2 10-54 0-42Z"/><path transform="rotate(330)" d="M0-42C-10-54-9.5-65.5 0-78C9.5-65.5 10-54 0-42Z"/></g><path d="M0 -54L0 -75M27 -46.8L34 -58.9M46.8 -27L65 -37.5M54 0L68 0M46.8 27L65 37.5M27 46.8L34 58.9M0 54L0 75M-27 46.8L-34 58.9M-46.8 27L-65 37.5M-54 0L-68 0M-46.8 -27L-65 -37.5M-27 -46.8L-34 -58.9" stroke="#FFF1CF" stroke-width="2" stroke-linecap="round" fill="none"/><circle r="40" fill="#FFF1CF" stroke="#F5A54A" stroke-width="2"/></symbol>
+  <symbol id="fx-claude-ring" viewBox="-104 -104 208 208"><g fill="none"><circle r="97" stroke="#F5A54A" stroke-width="2.4"/><circle r="90.5" stroke="#F28A4C" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".1 11.746"/><circle r="84" stroke="#FFC25E" stroke-width="1.6"/></g><g fill="#FFF8E6" stroke="#E9692F" stroke-width="1.6" stroke-linejoin="round"><path d="M24.6 -100.3q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/><path d="M91.8 16.1q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/><path d="M-24.6 83.3q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/><path d="M-91.8 -33.1q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/></g><g fill="#F28A4C" stroke="#fff" stroke-width="1.4"><circle cx="84" cy="-48.5" r="4"/><circle cx="48.5" cy="84" r="4"/><circle cx="-84" cy="48.5" r="4"/><circle cx="-48.5" cy="-84" r="4"/></g></symbol>
+  <symbol id="fx-claude-sunstar" viewBox="-200 -200 400 400"><g transform="rotate(0)" opacity="1"><path d="M0-162L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-162L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(30)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(60)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(90)" opacity="1"><path d="M0-162L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-162L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(120)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(150)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(180)" opacity="1"><path d="M0-162L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-162L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(210)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(240)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(270)" opacity="1"><path d="M0-162L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-162L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(300)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g transform="rotate(330)" opacity="0.78"><path d="M0-128L-10-66L0-58Z" fill="#FFF3CF"/><path d="M0-128L10-66L0-58Z" fill="#FFC56B"/></g><g fill="none" stroke="#FFE7B4"><circle r="56" stroke-width="2"/><circle r="104" stroke-width="1.2" opacity=".8"/></g></symbol>
+  <symbol id="fx-claude-orrery" viewBox="-200 -200 400 400"><g fill="none" stroke="#FFE2A0"><path d="M38.8 -144.9L38.8 144.9L-106.1 -106.1L144.9 38.8L-144.9 38.8L106.1 -106.1L-38.8 144.9L-38.8 -144.9L106.1 106.1L-144.9 -38.8L144.9 -38.8L-106.1 106.1Z" stroke-width="1" opacity=".42"/><circle r="150" stroke-width="1.6"/><circle r="166" stroke-width="9" stroke-dasharray="1.4 13.086" opacity=".75"/><circle r="177" stroke-width="1.2"/><circle r="190" stroke-width="4.4" stroke-linecap="round" stroke-dasharray=".1 19.797"/></g><path fill="#FFF3CF" d="M38.8 -157.9q1.3 11.7 13 13q-11.7 1.3 -13 13q-1.3 -11.7 -13 -13q11.7 -1.3 13 -13ZM144.9 -51.8q1.3 11.7 13 13q-11.7 1.3 -13 13q-1.3 -11.7 -13 -13q11.7 -1.3 13 -13ZM106.1 93.1q1.3 11.7 13 13q-11.7 1.3 -13 13q-1.3 -11.7 -13 -13q11.7 -1.3 13 -13ZM-38.8 131.9q1.3 11.7 13 13q-11.7 1.3 -13 13q-1.3 -11.7 -13 -13q11.7 -1.3 13 -13ZM-144.9 25.8q1.3 11.7 13 13q-11.7 1.3 -13 13q-1.3 -11.7 -13 -13q11.7 -1.3 13 -13ZM-106.1 -119.1q1.3 11.7 13 13q-11.7 1.3 -13 13q-1.3 -11.7 -13 -13q11.7 -1.3 13 -13Z"/><g fill="#FFC56B" stroke="#FFF3CF" stroke-width="1.6"><circle cx="106.1" cy="-106.1" r="5"/><circle cx="144.9" cy="38.8" r="5"/><circle cx="38.8" cy="144.9" r="5"/><circle cx="-106.1" cy="106.1" r="5"/><circle cx="-144.9" cy="-38.8" r="5"/><circle cx="-38.8" cy="-144.9" r="5"/></g></symbol>
+  <!-- Codex 星辉图形：银蓝与淡紫。 -->
+  <defs><linearGradient id="fx-c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EFFF"/><stop offset="1" stop-color="#8FA8F5"/></linearGradient><linearGradient id="fx-c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#D3CCFF"/><stop offset="1" stop-color="#8C9CF0"/></linearGradient></defs>
+  <symbol id="fx-codex-petal" viewBox="-7 -11 14 22"><path d="M0-10L5.6-2.6L0 10L-5.6-2.6Z" fill="url(#fx-c2)" stroke="#6379D8" stroke-width=".9" stroke-linejoin="round"/><path d="M0-8.4L-4-2.5L0 7.4Z" fill="#fff" opacity=".7"/><path d="M-5.4-2.6H5.4" stroke="#6379D8" stroke-width=".6" opacity=".6"/></symbol>
+  <symbol id="fx-codex-doze" viewBox="-12 -12 24 24"><path d="M-6-7H6L-6 7H6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6-7H6L-6 7H6" fill="none" stroke="#5F79DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="fx-codex-term" viewBox="-28 -22 56 44"><rect x="-24" y="-18" width="48" height="36" rx="7" fill="#fff" stroke="#fff" stroke-width="6"/><rect x="-24" y="-18" width="48" height="36" rx="7" fill="#2B3778"/><path d="M-24-9V-11A7 7 0 0 1-17-18H17A7 7 0 0 1 24-11V-9Z" fill="#8FA8F5"/><g fill="#fff"><circle cx="-17" cy="-13.4" r="1.7"/><circle cx="-11" cy="-13.4" r="1.7"/><circle cx="-5" cy="-13.4" r="1.7"/></g><path d="M-16-2L-10 3L-16 8" fill="none" stroke="#C3D3FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="fx-codex-ring" viewBox="-104 -104 208 208"><g fill="none"><circle r="97" stroke="#8FA8F5" stroke-width="2.4"/><circle r="90.5" stroke="#B79CF5" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".1 11.746"/><circle r="84" stroke="#B7C8FB" stroke-width="1.6"/></g><g fill="#fff" stroke="#6F86E0" stroke-width="1.6" stroke-linejoin="round"><path d="M23 -100.7q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/><path d="M92.2 14.5q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/><path d="M-23 83.7q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/><path d="M-92.2 -31.5q0.9 7.7 8.5 8.5q-7.7 0.9 -8.5 8.5q-0.9 -7.7 -8.5 -8.5q7.7 -0.9 8.5 -8.5Z"/></g><g fill="#D3CCFF" stroke="#fff" stroke-width="1.4"><path transform="translate(83.1 -50) rotate(0)" d="M3-6.5A7 7 0 1 0 3 6.5A5.4 5.4 0 1 1 3-6.5Z"/><path transform="translate(50 83.1) rotate(90)" d="M3-6.5A7 7 0 1 0 3 6.5A5.4 5.4 0 1 1 3-6.5Z"/><path transform="translate(-83.1 50) rotate(180)" d="M3-6.5A7 7 0 1 0 3 6.5A5.4 5.4 0 1 1 3-6.5Z"/><path transform="translate(-50 -83.1) rotate(270)" d="M3-6.5A7 7 0 1 0 3 6.5A5.4 5.4 0 1 1 3-6.5Z"/></g></symbol>
+  <symbol id="fx-codex-bloom" viewBox="-100 -100 200 200"><g fill="url(#fx-c1)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path transform="rotate(0)" d="M0-42L-9-60L0-88L9-60Z"/><path transform="rotate(30)" d="M0-42L-6.5-57L0-76L6.5-57Z"/><path transform="rotate(60)" d="M0-42L-9-60L0-88L9-60Z"/><path transform="rotate(90)" d="M0-42L-6.5-57L0-76L6.5-57Z"/><path transform="rotate(120)" d="M0-42L-9-60L0-88L9-60Z"/><path transform="rotate(150)" d="M0-42L-6.5-57L0-76L6.5-57Z"/><path transform="rotate(180)" d="M0-42L-9-60L0-88L9-60Z"/><path transform="rotate(210)" d="M0-42L-6.5-57L0-76L6.5-57Z"/><path transform="rotate(240)" d="M0-42L-9-60L0-88L9-60Z"/><path transform="rotate(270)" d="M0-42L-6.5-57L0-76L6.5-57Z"/><path transform="rotate(300)" d="M0-42L-9-60L0-88L9-60Z"/><path transform="rotate(330)" d="M0-42L-6.5-57L0-76L6.5-57Z"/></g><path d="M0 -50L0 -78M25 -43.3L34 -58.9M43.3 -25L67.5 -39M50 0L68 0M43.3 25L67.5 39M25 43.3L34 58.9M0 50L0 78M-25 43.3L-34 58.9M-43.3 25L-67.5 39M-50 0L-68 0M-43.3 -25L-67.5 -39M-25 -43.3L-34 -58.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle r="40" fill="#F1F5FF" stroke="#8FA8F5" stroke-width="2"/></symbol>
+  <symbol id="fx-codex-chart" viewBox="-200 -200 400 400"><g fill="none" stroke="#C9D7FF"><path d="M20.9 -148.5L84 -96.6L138.9 -61.8L135.8 33.9L107.8 115.6L20.6 130.4L-58.6 138.1L-106.9 66.8L-152.5 21.4L-123 -62.7L-76.1 -137.3Z" stroke-width="1" opacity=".5"/><path d="M84 -96.6L20.6 130.4M135.8 33.9L-152.5 21.4M-58.6 138.1L-76.1 -137.3" stroke-width=".8" stroke-dasharray="3 5" opacity=".45"/><circle r="112" stroke-width="1" opacity=".5"/><circle r="168" stroke-width="8" stroke-dasharray="1.2 13.46" opacity=".7"/><circle r="177" stroke-width="1.3"/><circle r="190" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 23.776"/></g><path fill="#fff" d="M20.9 -162.5q1.4 12.6 14 14q-12.6 1.4 -14 14q-1.4 -12.6 -14 -14q12.6 -1.4 14 -14ZM84 -104.6q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8ZM138.9 -69.8q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8ZM135.8 19.9q1.4 12.6 14 14q-12.6 1.4 -14 14q-1.4 -12.6 -14 -14q12.6 -1.4 14 -14ZM107.8 107.6q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8ZM20.6 122.4q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8ZM-58.6 124.1q1.4 12.6 14 14q-12.6 1.4 -14 14q-1.4 -12.6 -14 -14q12.6 -1.4 14 -14ZM-106.9 58.8q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8ZM-152.5 13.4q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8ZM-123 -76.7q1.4 12.6 14 14q-12.6 1.4 -14 14q-1.4 -12.6 -14 -14q12.6 -1.4 14 -14ZM-76.1 -145.3q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8Z"/><g fill="none" stroke="#D3CCFF" stroke-width="1.6"><circle cx="72" cy="-161.7" r="9" fill="#2B3778"/><path fill="#EDF1FF" stroke="none" transform="translate(72 -161.7) rotate(0)" d="M2.4-5.4A5.9 5.9 0 1 0 2.4 5.4A4.6 4.6 0 1 1 2.4-5.4Z"/><circle cx="104" cy="143.2" r="9" fill="#2B3778"/><path fill="#EDF1FF" stroke="none" transform="translate(104 143.2) rotate(120)" d="M2.4-5.4A5.9 5.9 0 1 0 2.4 5.4A4.6 4.6 0 1 1 2.4-5.4Z"/><circle cx="-176" cy="18.5" r="9" fill="#2B3778"/><path fill="#EDF1FF" stroke="none" transform="translate(-176 18.5) rotate(240)" d="M2.4-5.4A5.9 5.9 0 1 0 2.4 5.4A4.6 4.6 0 1 1 2.4-5.4Z"/></g></symbol>
+  <symbol id="fx-codex-crystal" viewBox="-200 -200 400 400"><g transform="rotate(0)" opacity="1"><path d="M0-158L-9-84L0-58Z" fill="#fff"/><path d="M0-158L9-84L0-58Z" fill="#A9BCFF"/><path d="M-15-128L0-113L15-128M-11-106L0-95L11-106" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(30)" opacity="0.7"><path d="M0-118L-6-84L0-58Z" fill="#fff"/><path d="M0-118L6-84L0-58Z" fill="#A9BCFF"/></g><g transform="rotate(60)" opacity="1"><path d="M0-158L-9-84L0-58Z" fill="#fff"/><path d="M0-158L9-84L0-58Z" fill="#A9BCFF"/><path d="M-15-128L0-113L15-128M-11-106L0-95L11-106" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(90)" opacity="0.7"><path d="M0-118L-6-84L0-58Z" fill="#fff"/><path d="M0-118L6-84L0-58Z" fill="#A9BCFF"/></g><g transform="rotate(120)" opacity="1"><path d="M0-158L-9-84L0-58Z" fill="#fff"/><path d="M0-158L9-84L0-58Z" fill="#A9BCFF"/><path d="M-15-128L0-113L15-128M-11-106L0-95L11-106" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(150)" opacity="0.7"><path d="M0-118L-6-84L0-58Z" fill="#fff"/><path d="M0-118L6-84L0-58Z" fill="#A9BCFF"/></g><g transform="rotate(180)" opacity="1"><path d="M0-158L-9-84L0-58Z" fill="#fff"/><path d="M0-158L9-84L0-58Z" fill="#A9BCFF"/><path d="M-15-128L0-113L15-128M-11-106L0-95L11-106" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(210)" opacity="0.7"><path d="M0-118L-6-84L0-58Z" fill="#fff"/><path d="M0-118L6-84L0-58Z" fill="#A9BCFF"/></g><g transform="rotate(240)" opacity="1"><path d="M0-158L-9-84L0-58Z" fill="#fff"/><path d="M0-158L9-84L0-58Z" fill="#A9BCFF"/><path d="M-15-128L0-113L15-128M-11-106L0-95L11-106" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(270)" opacity="0.7"><path d="M0-118L-6-84L0-58Z" fill="#fff"/><path d="M0-118L6-84L0-58Z" fill="#A9BCFF"/></g><g transform="rotate(300)" opacity="1"><path d="M0-158L-9-84L0-58Z" fill="#fff"/><path d="M0-158L9-84L0-58Z" fill="#A9BCFF"/><path d="M-15-128L0-113L15-128M-11-106L0-95L11-106" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(330)" opacity="0.7"><path d="M0-118L-6-84L0-58Z" fill="#fff"/><path d="M0-118L6-84L0-58Z" fill="#A9BCFF"/></g><g fill="none" stroke="#D5E0FF"><circle r="56" stroke-width="2"/><circle r="100" stroke-width="1" opacity=".7" stroke-dasharray="2 6"/></g></symbol>
+  <!-- /Codex -->
+  <!-- Grok 哥特图形：绯红与金。 -->
+  <defs><linearGradient id="fx-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9AA6"/><stop offset="1" stop-color="#C2274B"/></linearGradient><linearGradient id="fx-r2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1CF"/><stop offset="0.5" stop-color="#F2C76E"/><stop offset="1" stop-color="#C98A2E"/></linearGradient></defs>
+  <symbol id="fx-grok-petal" viewBox="-7 -11 14 22"><path d="M0 10C-7 5.5-7-3.5-3.8-8.5C-2.4-10.4-.7-9 0-7.6C.7-9 2.4-10.4 3.8-8.5C7-3.5 7 5.5 0 10Z" fill="url(#fx-r1)" stroke="#6E1029" stroke-width=".9" stroke-linejoin="round"/><path d="M-1.6 5.5C-4.2 1-3.8-3.8-2.2-6.4" fill="none" stroke="#FFD5D8" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="fx-grok-bat" viewBox="-47 -34 94 72"><path d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#7A1734"/><path d="M-10-10C-10-6-6-6-6-10M10-10C10-6 6-6 6-10" fill="none" stroke="#F2C76E" stroke-width="1.6" stroke-linecap="round"/><g fill="#FFDB8C"><circle cx="-3" cy="-1.5" r="1.5"/><circle cx="3" cy="-1.5" r="1.5"/></g></symbol>
+  <symbol id="fx-grok-rune" viewBox="-30 -30 60 60"><g fill="none" stroke-linecap="round"><path d="M-15.5 0A15.5 15.5 0 1 1 15.5 0A15.5 15.5 0 1 1-15.5 0M-17 21L17-21" stroke="#fff" stroke-width="11"/><path d="M-15.5 0A15.5 15.5 0 1 1 15.5 0A15.5 15.5 0 1 1-15.5 0M-17 21L17-21" stroke="#7A1734" stroke-width="7.6"/><path d="M-15.5 0A15.5 15.5 0 1 1 15.5 0A15.5 15.5 0 1 1-15.5 0M-17 21L17-21" stroke="url(#fx-r2)" stroke-width="4.4"/></g><path d="M20 -29q0.8 7.2 8 8q-7.2 0.8 -8 8q-0.8 -7.2 -8 -8q7.2 -0.8 8 -8Z" fill="#fff"/></symbol>
+  <symbol id="fx-grok-ring" viewBox="-104 -104 208 208"><g fill="none"><circle r="97" stroke="#C2274B" stroke-width="2.6"/><circle r="90.5" stroke="#E0A63F" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 11.746"/><circle r="84" stroke="#F0A0AC" stroke-width="1.6"/></g><g fill="#8F1D3A" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><path transform="translate(26.2 -91.3) rotate(16) scale(.36)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z"/><path transform="translate(91.3 26.2) rotate(106) scale(.36)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z"/><path transform="translate(-26.2 91.3) rotate(196) scale(.36)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z"/><path transform="translate(-91.3 -26.2) rotate(286) scale(.36)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z"/></g><g fill="#F2C76E" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path transform="rotate(61)" d="M0-105L4.6-97L0-89L-4.6-97Z"/><path transform="rotate(151)" d="M0-105L4.6-97L0-89L-4.6-97Z"/><path transform="rotate(241)" d="M0-105L4.6-97L0-89L-4.6-97Z"/><path transform="rotate(331)" d="M0-105L4.6-97L0-89L-4.6-97Z"/></g></symbol>
+  <symbol id="fx-grok-rose" viewBox="-100 -100 200 200"><g stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><g fill="#E9B54E"><path transform="rotate(22.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(67.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(112.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(157.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(202.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(247.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(292.5)" d="M0-90L5-56H-5Z"/><path transform="rotate(337.5)" d="M0-90L5-56H-5Z"/></g><g fill="url(#fx-r1)"><path transform="rotate(0)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(45)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(90)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(135)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(180)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(225)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(270)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/><path transform="rotate(315)" d="M0-84C11-72 14-58 9-42H-9C-14-58-11-72 0-84Z"/></g></g><path d="M0 -48L0 -72M33.9 -33.9L50.9 -50.9M48 0L72 0M33.9 33.9L50.9 50.9M0 48L0 72M-33.9 33.9L-50.9 50.9M-48 0L-72 0M-33.9 -33.9L-50.9 -50.9" stroke="#FFE3E0" stroke-width="2" stroke-linecap="round" fill="none"/><circle r="40" fill="#FFF0EC" stroke="#C2274B" stroke-width="2"/></symbol>
+  <symbol id="fx-grok-window" viewBox="-200 -200 400 400"><g fill="none" stroke="#F6CF86"><path d="M-30 -112Q-35.3 -141.7 0 -162Q35.3 -141.7 30 -112M30 -112Q40.2 -140.3 81 -140.3Q101.4 -105 82 -82M82 -82Q105 -101.4 140.3 -81Q140.3 -40.2 112 -30M112 -30Q141.7 -35.3 162 0Q141.7 35.3 112 30M112 30Q140.3 40.2 140.3 81Q105 101.4 82 82M82 82Q101.4 105 81 140.3Q40.2 140.3 30 112M30 112Q35.3 141.7 0 162Q-35.3 141.7 -30 112M-30 112Q-40.2 140.3 -81 140.3Q-101.4 105 -82 82M-82 82Q-105 101.4 -140.3 81Q-140.3 40.2 -112 30M-112 30Q-141.7 35.3 -162 0Q-141.7 -35.3 -112 -30M-112 -30Q-140.3 -40.2 -140.3 -81Q-105 -101.4 -82 -82M-82 -82Q-101.4 -105 -81 -140.3Q-40.2 -140.3 -30 -112" stroke-width="1.8"/><path d="M-18.1 -114.6Q-19.8 -132.5 0 -145Q19.8 -132.5 18.1 -114.6M41.6 -108.3Q49.1 -124.7 72.5 -125.6Q83.4 -104.9 73 -90.1M90.1 -73Q104.9 -83.4 125.6 -72.5Q124.7 -49.1 108.3 -41.6M114.6 -18.1Q132.5 -19.8 145 0Q132.5 19.8 114.6 18.1M108.3 41.6Q124.7 49.1 125.6 72.5Q104.9 83.4 90.1 73M73 90.1Q83.4 104.9 72.5 125.6Q49.1 124.7 41.6 108.3M18.1 114.6Q19.8 132.5 0 145Q-19.8 132.5 -18.1 114.6M-41.6 108.3Q-49.1 124.7 -72.5 125.6Q-83.4 104.9 -73 90.1M-90.1 73Q-104.9 83.4 -125.6 72.5Q-124.7 49.1 -108.3 41.6M-114.6 18.1Q-132.5 19.8 -145 0Q-132.5 -19.8 -114.6 -18.1M-108.3 -41.6Q-124.7 -49.1 -125.6 -72.5Q-104.9 -83.4 -90.1 -73M-73 -90.1Q-83.4 -104.9 -72.5 -125.6Q-49.1 -124.7 -41.6 -108.3" stroke="#FF9AA6" stroke-width="1.2" opacity=".8"/><circle r="116" stroke-width="1.4"/><circle r="167" stroke="#FFB9C0" stroke-width="7" stroke-dasharray="1.4 13.173" opacity=".7"/><circle r="177" stroke-width="1.5"/><circle r="190" stroke="#FF9AA6" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="0.1 19.797"/></g><path fill="#FFF1CF" d="M37.8 -150q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM103.2 -108.2q0.5 4.5 5 5q-4.5 0.5 -5 5q-0.5 -4.5 -5 -5q4.5 -0.5 5 -5ZM141 -46.8q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM141 32.8q0.5 4.5 5 5q-4.5 0.5 -5 5q-0.5 -4.5 -5 -5q4.5 -0.5 5 -5ZM103.2 94.2q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM37.8 136q0.5 4.5 5 5q-4.5 0.5 -5 5q-0.5 -4.5 -5 -5q4.5 -0.5 5 -5ZM-37.8 132q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM-103.2 98.2q0.5 4.5 5 5q-4.5 0.5 -5 5q-0.5 -4.5 -5 -5q4.5 -0.5 5 -5ZM-141 28.8q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM-141 -42.8q0.5 4.5 5 5q-4.5 0.5 -5 5q-0.5 -4.5 -5 -5q4.5 -0.5 5 -5ZM-103.2 -112.2q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM-37.8 -146q0.5 4.5 5 5q-4.5 0.5 -5 5q-0.5 -4.5 -5 -5q4.5 -0.5 5 -5Z"/><g fill="none" stroke="#F6CF86" stroke-width="2" stroke-linecap="round"><g transform="translate(88.5 -153.3)"><circle r="12" fill="#3A0C22"/><circle r="5.4"/><path d="M-6.4 7.8L6.4-7.8"/></g><g transform="translate(88.5 153.3)"><circle r="12" fill="#3A0C22"/><circle r="5.4"/><path d="M-6.4 7.8L6.4-7.8"/></g><g transform="translate(-177 0)"><circle r="12" fill="#3A0C22"/><circle r="5.4"/><path d="M-6.4 7.8L6.4-7.8"/></g></g></symbol>
+  <symbol id="fx-grok-blades" viewBox="-200 -200 400 400"><g transform="rotate(0)" opacity="1"><path d="M0-164L-9-74L0-58Z" fill="#FFF6DC"/><path d="M0-164L9-74L0-58Z" fill="#EDB44F"/></g><g transform="rotate(30)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(60)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(90)" opacity="1"><path d="M0-164L-9-74L0-58Z" fill="#FFF6DC"/><path d="M0-164L9-74L0-58Z" fill="#EDB44F"/></g><g transform="rotate(120)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(150)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(180)" opacity="1"><path d="M0-164L-9-74L0-58Z" fill="#FFF6DC"/><path d="M0-164L9-74L0-58Z" fill="#EDB44F"/></g><g transform="rotate(210)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(240)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(270)" opacity="1"><path d="M0-164L-9-74L0-58Z" fill="#FFF6DC"/><path d="M0-164L9-74L0-58Z" fill="#EDB44F"/></g><g transform="rotate(300)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(330)" opacity="0.82"><path d="M0-116L-7-74L0-58Z" fill="#FFC2C8"/><path d="M0-116L7-74L0-58Z" fill="#E0405E"/><path d="M-6-84L-13-93M6-84L13-93" stroke="#FF9AA6" stroke-width="2" stroke-linecap="round"/></g><g fill="none" stroke="#FFDFA6"><circle r="56" stroke-width="2"/><circle r="99" stroke-width="1.2" stroke-dasharray="2 6.639" opacity=".8"/></g></symbol>
+  <!-- /Grok -->
+  <!-- Gemini 双子星图形：星蓝、樱粉与金。 -->
+  <defs><linearGradient id="fx-b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FB8FF"/><stop offset="0.5" stop-color="#B79CFF"/><stop offset="1" stop-color="#FF9DDF"/></linearGradient><linearGradient id="fx-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#FFC46B"/></linearGradient></defs>
+  <symbol id="fx-gemini-petal" viewBox="-7 -11 14 22"><path d="M0 10C-6.5 5-7-3.5-2.8-9.5L0-6.8L2.8-9.5C7-3.5 6.5 5 0 10Z" fill="url(#fx-b1)" stroke="#8458D0" stroke-width=".9" stroke-linejoin="round"/><path d="M0 7C-1-1-.6-3 0-4.6M-1.2 2.5L-3-1.5M1.2 2.5L3-1.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></symbol>
+  <symbol id="fx-gemini-gem" viewBox="-26 -26 52 52"><path d="M0-20L5-5L20 0L5 5L0 20L-5 5L-20 0L-5-5Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M0-20L5-5L20 0L5 5L0 20L-5 5L-20 0L-5-5Z" fill="#fff" stroke="#8A5A12" stroke-width="5" stroke-linejoin="round"/><path d="M0-20L5-5L20 0L5 5L0 20L-5 5L-20 0L-5-5Z" fill="#fff" stroke="#FFC95E" stroke-width="3" stroke-linejoin="round"/><path d="M0-20L5-5L0 0Z" fill="#8FB8FF"/><path d="M20 0L5 5L0 0L5-5Z" fill="#8C7BFF"/><path d="M0 20L-5 5L0 0L5 5Z" fill="#F08AD8"/><path d="M-20 0L-5-5L0 0L-5 5Z" fill="#C9B6FF"/><path d="M0-20L-5-5L0 0Z" fill="#F1ECFF"/><circle r="2.8" fill="#FFF3CF"/></symbol>
+  <symbol id="fx-gemini-ring" viewBox="-104 -104 208 208"><g fill="none"><circle r="97" stroke="#9D8CF5" stroke-width="2.4"/><circle r="90.5" stroke="#F08AD0" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 11.746"/><circle r="84" stroke="#A9C0FF" stroke-width="1.6"/></g><g fill="#fff" stroke="#E3A63C" stroke-width="1.6" stroke-linejoin="round"><path d="M23 -102.2q1 9 10 10q-9 1 -10 10q-1 -9 -10 -10q9 -1 10 -10Z"/><path d="M92.2 13q1 9 10 10q-9 1 -10 10q-1 -9 -10 -10q9 -1 10 -10Z"/><path d="M-23 82.2q1 9 10 10q-9 1 -10 10q-1 -9 -10 -10q9 -1 10 -10Z"/><path d="M-92.2 -33q1 9 10 10q-9 1 -10 10q-1 -9 -10 -10q9 -1 10 -10Z"/></g><g stroke="#fff" stroke-width="1.4"><circle cx="79.5" cy="-55.6" r="4.6" fill="#7F9BFF"/><circle cx="86.4" cy="-44" r="4.6" fill="#F08AD0"/><circle cx="55.6" cy="79.5" r="4.6" fill="#7F9BFF"/><circle cx="44" cy="86.4" r="4.6" fill="#F08AD0"/><circle cx="-79.5" cy="55.6" r="4.6" fill="#7F9BFF"/><circle cx="-86.4" cy="44" r="4.6" fill="#F08AD0"/><circle cx="-55.6" cy="-79.5" r="4.6" fill="#7F9BFF"/><circle cx="-44" cy="-86.4" r="4.6" fill="#F08AD0"/></g></symbol>
+  <symbol id="fx-gemini-bloom" viewBox="-100 -100 200 200"><g stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path transform="rotate(45)" d="M0-72Q12-12 72 0Q12 12 0 72Q-12 12-72 0Q-12-12 0-72Z" fill="url(#fx-b2)"/><path d="M0-94Q18-18 94 0Q18 18 0 94Q-18 18-94 0Q-18-18 0-94Z" fill="url(#fx-b1)"/></g><path d="M0 -48L0 -76M48 0L76 0M0 48L0 76M-48 0L-76 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle r="36" fill="#F6F0FF" stroke="#B79CF5" stroke-width="2"/></symbol>
+  <symbol id="fx-gemini-orbit" viewBox="-200 -200 400 400"><g fill="none"><ellipse rx="176" ry="104" transform="rotate(35)" stroke="#9CBCFF" stroke-width="2"/><ellipse rx="176" ry="104" transform="rotate(-55)" stroke="#FFA6E4" stroke-width="2"/><ellipse rx="166" ry="94" transform="rotate(35)" stroke="#CFE0FF" stroke-width="1" stroke-dasharray="2 7" opacity=".7"/><ellipse rx="166" ry="94" transform="rotate(-55)" stroke="#FFD3F2" stroke-width="1" stroke-dasharray="2 7" opacity=".7"/><circle r="190" stroke="#FFD58A" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 22.008"/><circle r="181" stroke="#FFE2A6" stroke-width="1.2"/></g><circle cx="144.2" cy="100.9" r="19.9" fill="#8FB8FF" opacity=".34"/><path d="M144.2 79.9q2.1 18.9 21 21q-18.9 2.1 -21 21q-2.1 -18.9 -21 -21q18.9 -2.1 21 -21Z" fill="#EAF1FF"/><circle cx="100.9" cy="-144.2" r="19.9" fill="#FF9DDF" opacity=".34"/><path d="M100.9 -165.2q2.1 18.9 21 21q-18.9 2.1 -21 21q-2.1 -18.9 -21 -21q18.9 -2.1 21 -21Z" fill="#FFE9F8"/><circle cx="-144.2" cy="-100.9" r="19.9" fill="#8FB8FF" opacity=".34"/><path d="M-144.2 -121.9q2.1 18.9 21 21q-18.9 2.1 -21 21q-2.1 -18.9 -21 -21q18.9 -2.1 21 -21Z" fill="#EAF1FF"/><circle cx="-100.9" cy="144.2" r="19.9" fill="#FF9DDF" opacity=".34"/><path d="M-100.9 123.2q2.1 18.9 21 21q-18.9 2.1 -21 21q-2.1 -18.9 -21 -21q18.9 -2.1 21 -21Z" fill="#FFE9F8"/><path fill="#FFE7B4" d="M15 113.6q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM-120.4 21.8q0.6 5.4 6 6q-5.4 0.6 -6 6q-0.6 -5.4 -6 -6q5.4 -0.6 6 -6ZM-15 -131.6q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM120.4 -33.8q0.6 5.4 6 6q-5.4 0.6 -6 6q-0.6 -5.4 -6 -6q5.4 -0.6 6 -6ZM130.1 -56q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM0.4 132.4q0.6 5.4 6 6q-5.4 0.6 -6 6q-0.6 -5.4 -6 -6q5.4 -0.6 6 -6ZM-130.1 38q0.9 8.1 9 9q-8.1 0.9 -9 9q-0.9 -8.1 -9 -9q8.1 -0.9 9 -9ZM-0.4 -144.4q0.6 5.4 6 6q-5.4 0.6 -6 6q-0.6 -5.4 -6 -6q5.4 -0.6 6 -6Z"/></symbol>
+  <symbol id="fx-gemini-polaris" viewBox="-200 -200 400 400"><path transform="rotate(45)" d="M0-112Q9-9 112 0Q9 9 0 112Q-9 9-112 0Q-9-9 0-112Z" fill="#FFE2A6" opacity=".72"/><path d="M0-164Q15-15 164 0Q15 15 0 164Q-15 15-164 0Q-15-15 0-164Z" fill="url(#fx-b1)" opacity=".86" stroke="#FFE2A6" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 -60L0 -138M60 0L138 0M0 60L0 138M-60 0L-138 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/><g fill="none" stroke="#E6DCFF"><circle r="56" stroke-width="2"/><circle r="92" stroke-width="1.4" stroke-dasharray="2 7.634" opacity=".8"/></g></symbol>
+  <!-- /Gemini -->
+  <!-- /角色动画图形 -->
+  <pattern id="motif-codex" x="6" y="4" width="92" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M10 14L18 20L10 26M22 27H31"/></g><path d="M54 56a8 8 0 0 1 3-15a11 11 0 0 1 21-1a8 8 0 0 1 3 16Z" fill="#fff" opacity=".8"/></pattern>
+  <pattern id="motif-claude" x="6" y="4" width="92" height="72" patternUnits="userSpaceOnUse"><g opacity=".85"><g transform="translate(22 20) rotate(8) scale(1)"><path transform="rotate(0)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -14C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(36)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -12C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(72)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -14C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(108)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -12C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(144)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -14C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(180)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -12C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(216)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -14C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(252)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -12C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(288)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -14C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><path transform="rotate(324)" d="M0 -4.8C-1.8 -7 -2.7 -12 0 -12C2.7 -12 1.8 -7 0 -4.8Z" fill="#fff"/><circle r="2.8" fill="none" stroke="#fff" stroke-width="1"/></g><g transform="translate(68 54) rotate(8) scale(1)"><path transform="rotate(0)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -10C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(45)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -8.6C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(90)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -10C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(135)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -8.6C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(180)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -10C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(225)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -8.6C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(270)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -10C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><path transform="rotate(315)" d="M0 -3.4C-1.5 -5 -2.2 -8.6 0 -8.6C2.3 -8.6 1.5 -5 0 -3.4Z" fill="#fff"/><circle r="2" fill="none" stroke="#fff" stroke-width="0.7"/></g></g></pattern>
+  <pattern id="motif-grok" x="6" y="4" width="92" height="72" patternUnits="userSpaceOnUse"><g fill="#fff" opacity=".8"><path transform="translate(24 18) scale(.52)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z"/></g><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"><circle cx="68" cy="52" r="8"/><path d="M58 62L78 42"/></g></pattern>
+  <pattern id="motif-gemini" x="6" y="4" width="92" height="72" patternUnits="userSpaceOnUse"><g fill="#fff" opacity=".85"><path d="M20 8Q21.9 18.1 32 20Q21.9 21.9 20 32Q18.1 21.9 8 20Q18.1 18.1 20 8Z"/><path d="M38 29Q38.8 33.2 43 34Q38.8 34.8 38 39Q37.2 34.8 33 34Q37.2 33.2 38 29Z"/><path d="M76 10Q76.6 13.4 80 14Q76.6 14.6 76 18Q75.4 14.6 72 14Q75.4 13.4 76 10Z"/></g><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><circle cx="66" cy="50" r="7"/><path d="M50 58C58 62 80 52 84 42"/></g></pattern>
+  <symbol id="doodle" viewBox="590 0 270 60"><path d="M600 24C680 6 740 42 850 18" fill="none" stroke="#E9CFA6" stroke-width="3.5" stroke-dasharray="1 10" stroke-linecap="round"/><g transform="translate(664 26) rotate(-6) scale(0.72)"><path d="M16.4 -12.2A10.6 10.6 0 0 1 20.5 4.3A10.6 10.6 0 0 1 9.1 17.6A10.6 10.6 0 0 1 -9.1 17.6A10.6 10.6 0 0 1 -20.5 4.3A10.6 10.6 0 0 1 -16.4 -12.2A10.6 10.6 0 0 1 0 -19.5A10.6 10.6 0 0 1 16.4 -12.2Z" fill="#8FA9F2" transform="translate(1.5 3)" opacity=".45"/><path d="M16.4 -12.2A10.6 10.6 0 0 1 20.5 4.3A10.6 10.6 0 0 1 9.1 17.6A10.6 10.6 0 0 1 -9.1 17.6A10.6 10.6 0 0 1 -20.5 4.3A10.6 10.6 0 0 1 -16.4 -12.2A10.6 10.6 0 0 1 0 -19.5A10.6 10.6 0 0 1 16.4 -12.2Z" fill="#A9BFFA" stroke="#5B6FC4" stroke-width="1.8" stroke-linejoin="round"/><path d="M-21 6C-14 17 8 22 21 7C24 16 14 25 0 24C-14 24-22 16-21 6Z" fill="#8AA3F0" opacity=".7"/><path d="M-17-10C-13-18-6-20 0-19" fill="none" stroke="#DCE6FF" stroke-width="3" stroke-linecap="round"/><path d="M-11-9L-3-1.5L-11 6M2 8H12" fill="none" stroke="#fff" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(738 34) rotate(0) scale(1)"><g transform="rotate(0)"><path d="M0 -3.4C-4 -8.4 -3.8 -16.8 0 -21C3.8 -16.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -16.4 0 -19.3Z" fill="#FFB074"/></g><g transform="rotate(30)"><path d="M0 -3.4C-4 -8.4 -3.8 -14.8 0 -18.5C3.8 -14.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -14.4 0 -17Z" fill="#FFB074"/></g><g transform="rotate(60)"><path d="M0 -3.4C-4 -8.4 -3.8 -16.8 0 -21C3.8 -16.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -16.4 0 -19.3Z" fill="#FFB074"/></g><g transform="rotate(90)"><path d="M0 -3.4C-4 -8.4 -3.8 -14.8 0 -18.5C3.8 -14.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -14.4 0 -17Z" fill="#FFB074"/></g><g transform="rotate(120)"><path d="M0 -3.4C-4 -8.4 -3.8 -16.8 0 -21C3.8 -16.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -16.4 0 -19.3Z" fill="#FFB074"/></g><g transform="rotate(150)"><path d="M0 -3.4C-4 -8.4 -3.8 -14.8 0 -18.5C3.8 -14.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -14.4 0 -17Z" fill="#FFB074"/></g><g transform="rotate(180)"><path d="M0 -3.4C-4 -8.4 -3.8 -16.8 0 -21C3.8 -16.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -16.4 0 -19.3Z" fill="#FFB074"/></g><g transform="rotate(210)"><path d="M0 -3.4C-4 -8.4 -3.8 -14.8 0 -18.5C3.8 -14.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -14.4 0 -17Z" fill="#FFB074"/></g><g transform="rotate(240)"><path d="M0 -3.4C-4 -8.4 -3.8 -16.8 0 -21C3.8 -16.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -16.4 0 -19.3Z" fill="#FFB074"/></g><g transform="rotate(270)"><path d="M0 -3.4C-4 -8.4 -3.8 -14.8 0 -18.5C3.8 -14.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -14.4 0 -17Z" fill="#FFB074"/></g><g transform="rotate(300)"><path d="M0 -3.4C-4 -8.4 -3.8 -16.8 0 -21C3.8 -16.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -16.4 0 -19.3Z" fill="#FFB074"/></g><g transform="rotate(330)"><path d="M0 -3.4C-4 -8.4 -3.8 -14.8 0 -18.5C3.8 -14.8 4 -8.4 0 -3.4Z" fill="#E9692F" stroke="#8A3414" stroke-width="1.6" stroke-linejoin="round"/><path d="M-0.3 -6.3C-2.8 -10.5 -2.4 -14.4 0 -17Z" fill="#FFB074"/></g><g transform="rotate(-18)"><ellipse rx="5.3" ry="6.2" fill="#D98A3E" stroke="#8A3414" stroke-width="1.6"/><ellipse cx="-0.6" cy="-1" rx="3.6" ry="4.1" fill="#F6C27A"/><ellipse cx="-1.5" cy="-2.5" rx="1.5" ry="1.6" fill="#FFF3D6"/></g></g><path transform="translate(806 26) scale(.71)" d="M0 4C-4-4-3-8-6-10C-6-6-10-6-10-10C-13-6-14-3-20-6C-28-10-36-6-42 2C-34 0-30 4-29 9C-24 5-18 7-16 12C-10 8-4 9 0 16C4 9 10 8 16 12C18 7 24 5 29 9C30 4 34 0 42 2C36-6 28-10 20-6C14-3 13-6 10-10C10-6 6-6 6-10C3-8 4-4 0 4Z" fill="#8F1D3A"/><g transform="translate(616 40) rotate(12) scale(.62)"><path d="M0-18L4.6-4.6L18 0L4.6 4.6L0 18L-4.6 4.6L-18 0L-4.6-4.6Z" fill="#7C6CFF" stroke="#8A5A12" stroke-width="4.4" stroke-linejoin="round"/><path d="M0-18L4.6-4.6L18 0L4.6 4.6L0 18L-4.6 4.6L-18 0L-4.6-4.6Z" fill="none" stroke="#FFC95E" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-18L4.6-4.6L0 0Z" fill="#8FB8FF"/><path d="M18 0L4.6 4.6L0 0L4.6-4.6Z" fill="#7C6CFF"/><path d="M0 18L-4.6 4.6L0 0L4.6 4.6Z" fill="#D96BFF"/><path d="M-18 0L-4.6-4.6L0 0L-4.6 4.6Z" fill="#B9A8FF"/><path d="M0-18L-4.6-4.6L0 0Z" fill="#EDE7FF"/><circle r="2.6" fill="#FFF3CF"/></g></symbol>
+  <linearGradient id="ring-h2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C3D3FF"/><stop offset=".36" stop-color="#FFDB8C"/><stop offset=".68" stop-color="#FF7A8E"/><stop offset="1" stop-color="#C08BFF"/></linearGradient>
+  <symbol id="emblem-h2" viewBox="-160 -160 320 320"><path d="M-118-70A137 137 0 1 0 118-70" fill="none" stroke="url(#ring-h2)" stroke-width="7" stroke-linecap="round"/><path d="M-130-77A151 151 0 1 0 130-77" fill="none" stroke="url(#ring-h2)" stroke-width="1.6" opacity=".8"/><path fill="#FFDB8C" d="M0 138Q2.1 148.9 13 151Q2.1 153.1 0 164Q-2.1 153.1 -13 151Q-2.1 148.9 0 138Z"/></symbol>
+  <symbol id="emblem-g2" viewBox="-180 -180 360 360"><path d="M150.0 0.0A23 23 0 0 1 143.9 42.3A23 23 0 0 1 126.2 81.1A23 23 0 0 1 98.2 113.4A23 23 0 0 1 62.3 136.4A23 23 0 0 1 21.3 148.5A23 23 0 0 1 -21.3 148.5A23 23 0 0 1 -62.3 136.4A23 23 0 0 1 -98.2 113.4A23 23 0 0 1 -126.2 81.1A23 23 0 0 1 -143.9 42.3A23 23 0 0 1 -150.0 0.0A23 23 0 0 1 -143.9 -42.3A23 23 0 0 1 -126.2 -81.1A23 23 0 0 1 -98.2 -113.4A23 23 0 0 1 -62.3 -136.4A23 23 0 0 1 -21.3 -148.5A23 23 0 0 1 21.3 -148.5A23 23 0 0 1 62.3 -136.4A23 23 0 0 1 98.2 -113.4A23 23 0 0 1 126.2 -81.1A23 23 0 0 1 143.9 -42.3A23 23 0 0 1 150.0 -0.0Z" fill="#fff"/></symbol>
+  <symbol id="emblem-g2-rim" viewBox="-180 -180 360 360"><path d="M-128-70A146 146 0 1 0 128-70" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></symbol>
+</svg>
+<svg class="sky" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#stars)"/></svg>
+
+<div class="app" id="app">
+
+  <header class="top" id="top">
+    <svg class="doodle" aria-hidden="true"><use href="#doodle"/></svg>
+    <div class="emblem" id="emblem" role="img" aria-label="四位 AI 娘合影徽标">
+      <svg class="emblem-scallop" aria-hidden="true"><use href="#emblem-g2"/></svg>
+      <span class="emblem-disc"></span>
+      <span class="emblem-cast" id="emblem-cast"></span>
+      <svg class="emblem-ring" aria-hidden="true"><use href="#emblem-h2"/></svg>
+      <svg class="emblem-rim" aria-hidden="true"><use href="#emblem-g2-rim"/></svg>
+    </div>
+    <h1>AI 娘派遣所</h1>
+    <div class="engines">
+      <div class="engine" id="engine-codex" data-engine="codex" data-state="pending" tabindex="0" aria-describedby="tip-codex">
+        <span data-face="codex"></span><strong>Codex</strong><span class="on" data-f="status">检测中</span><code data-f="version"></code>
+        <div class="tip" role="tooltip" id="tip-codex">
+          <strong data-f="tipState">正在检测 Codex CLI</strong>
+          <span data-f="tipVersion"></span>
+          <code data-f="tipBinary"></code>
+        </div>
+      </div>
+      <div class="engine" id="engine-claude" data-engine="claude" data-state="pending" tabindex="0" aria-describedby="tip-claude">
+        <span data-face="claude"></span><strong>Claude</strong><span class="on" data-f="status">检测中</span><code data-f="version"></code>
+        <div class="tip" role="tooltip" id="tip-claude">
+          <strong data-f="tipState">正在检测 Claude CLI</strong>
+          <span data-f="tipVersion"></span>
+          <code data-f="tipBinary"></code>
+        </div>
+      </div>
+      <div class="engine" id="engine-grok" data-engine="grok" data-state="pending" tabindex="0" aria-describedby="tip-grok">
+        <span data-face="grok"></span><strong>Grok</strong><span class="on" data-f="status">检测中</span><code data-f="version"></code>
+        <div class="tip" role="tooltip" id="tip-grok">
+          <strong data-f="tipState">正在检测 Grok CLI</strong>
+          <span data-f="tipVersion"></span>
+          <code data-f="tipBinary"></code>
+        </div>
+      </div>
+      <div class="engine" id="engine-gemini" data-engine="gemini" data-state="pending" tabindex="0" aria-describedby="tip-gemini">
+        <span data-face="gemini"></span><strong>Gemini</strong><span class="on" data-f="status">检测中</span><code data-f="version"></code>
+        <div class="tip" role="tooltip" id="tip-gemini">
+          <strong data-f="tipState">正在检测 Gemini CLI（agy）</strong>
+          <span data-f="tipVersion"></span>
+          <code data-f="tipBinary"></code>
+        </div>
+      </div>
+    </div>
+    <div class="metrics">
+      <button type="button" class="metric" id="metric-active" title="跳到活跃任务" aria-label="运行 0 个任务，跳到活跃任务"><span>运行</span><b>0</b></button>
+      <button type="button" class="metric" id="metric-runs" title="跳到活跃任务" aria-label="累计任务，跳到活跃任务"><span>累计</span><b>0</b></button>
+      <button type="button" class="metric" id="metric-events" title="跳到事件流" aria-label="事件 0 条，跳到事件流"><span>事件</span><b>0</b></button>
+    </div>
+    <div class="skins" id="skins" role="radiogroup" aria-label="界面主题">
+      <label title="原版立绘：深空星夜，四位 AI 娘的全身立绘"><input type="radio" name="skin" value="ai-portrait" checked><span><svg class="icon" aria-hidden="true"><use href="#i-portrait"/></svg><b>原版立绘</b></span></label>
+      <label title="Q 版萌系：手账贴纸，四位 AI 娘的 Q 版形象"><input type="radio" name="skin" value="ai-chibi"><span><svg class="icon" aria-hidden="true"><use href="#i-chibi"/></svg><b>Q 版萌系</b></span></label>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn" id="config-toggle" aria-expanded="false" aria-controls="config" title="模型与推理度配置">
+        <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>配置</span>
+        <i class="dirty-dot" id="config-dot" hidden></i>
+      </button>
+      <button type="button" class="btn btn-icon" id="refresh" aria-label="立即刷新" title="立即刷新">
+        <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="notice" id="notice" role="status" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+    <p id="notice-text"></p>
+    <button type="button" class="btn btn-small" id="notice-retry" hidden>重试</button>
+  </div>
+
+  <div class="notice config-warning" id="config-warning" data-tone="warn" role="status" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+    <div class="notice-body">
+      <strong id="config-warning-title"></strong>
+      <ul id="config-warning-list"></ul>
+      <p>请打开配置核对权限等内容，点「保存默认配置」并确认修复后才会写回，警告随之消失。</p>
+    </div>
+    <button type="button" class="btn btn-small" id="config-warning-open">打开配置修复</button>
+  </div>
+
+  <section class="panel config" id="config" aria-labelledby="config-title" tabindex="-1" hidden>
+    <div class="config-head">
+      <h2 class="title" id="config-title">模型与推理度配置</h2>
+      <p>保存后作为全部新任务的默认值，不影响运行中的任务。</p>
+      <div class="config-tools">
+        <button type="button" class="link" id="config-fold-all">全部收起</button>
+        <button type="button" class="btn btn-small" id="config-close" aria-expanded="false" aria-controls="config" title="收起配置面板">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><span>收起</span>
+        </button>
+      </div>
+    </div>
+    <div class="config-grid">
+      <details class="engine-card" data-card="codex" data-role="backend" aria-labelledby="cfg-backend" open>
+        <summary><h3 id="cfg-backend"><svg class="icon" aria-hidden="true"><use href="#i-backend"/></svg>后端引擎<span>Codex</span></h3><span class="card-now"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="engine-fields" data-config="codex"></div>
+      </details>
+      <details class="engine-card" data-card="claudeFrontend" data-role="frontend" aria-labelledby="cfg-frontend" open>
+        <summary><h3 id="cfg-frontend"><svg class="icon" aria-hidden="true"><use href="#i-frontend"/></svg>前端引擎<span>Claude</span></h3><span class="card-now"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="engine-fields" data-config="claudeFrontend"></div>
+      </details>
+      <details class="engine-card" data-card="claudeReview" data-role="review" data-engine="claude" aria-labelledby="cfg-review" open>
+        <summary><h3 id="cfg-review"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg>审查引擎<span>Claude</span></h3><span class="card-now"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="engine-fields" data-config="claudeReview"></div>
+      </details>
+      <details class="engine-card" data-card="grok" data-role="grok" aria-labelledby="cfg-grok" open>
+        <summary><h3 id="cfg-grok"><svg class="icon" aria-hidden="true"><use href="#i-grok"/></svg>Grok 协作<span>Grok CLI</span></h3><span class="card-now"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="engine-fields" data-config="grok"></div>
+      </details>
+      <details class="engine-card" data-card="gemini" data-role="gemini" aria-labelledby="cfg-gemini" open>
+        <summary><h3 id="cfg-gemini"><svg class="icon" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 协作<span>agy CLI</span></h3><span class="card-now"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="engine-fields" data-config="gemini"></div>
+      </details>
+      <details class="engine-card" data-card="review" data-role="review" id="config-strategy" aria-labelledby="cfg-strategy" open>
+        <summary><h3 id="cfg-strategy"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg>默认审查策略<span>多引擎</span></h3><span class="card-now"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div id="config-review"></div>
+        <p class="field-note">Claude 使用「审查引擎」的模型与推理度，其余引擎沿用各自的配置。</p>
+      </details>
+    </div>
+    <div class="config-foot">
+      <div class="field config-cwd">
+        <label><span class="field-label">默认工作目录</span>
+          <input type="text" id="config-cwd" placeholder="绝对路径，可留空" spellcheck="false" autocomplete="off">
+        </label>
+        <p class="field-error" id="config-cwd-error" hidden></p>
+      </div>
+      <div class="config-actions">
+        <p class="config-status" id="config-status" role="status"></p>
+        <button type="button" class="btn" id="config-reset">重置</button>
+        <button type="button" class="btn btn-solid" id="config-save">保存默认配置</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="quota" id="quota" aria-labelledby="quota-title">
+    <div class="quota-head">
+      <h2 class="title" id="quota-title"><button type="button" id="quota-toggle" aria-expanded="true" aria-controls="quota-body" title="收起或展开额度卡">
+        <span>四端实时额度监控</span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button></h2>
+      <p class="quota-summary" id="quota-summary" hidden></p>
+      <div class="quota-actions">
+        <button type="button" class="btn" id="quota-refresh" aria-label="刷新额度" title="立即读取 Codex、Grok 与 Gemini 的额度，不消耗用量。Claude 沿用最近一次任务或探测的结果">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span data-label>刷新额度</span>
+        </button>
+        <button type="button" class="btn" id="quota-probe" aria-label="探测 Claude 额度" title="发送一次极轻量的 Haiku 只读请求，读取 Claude 的 5 小时与周额度，会消耗少量 Claude 用量">
+          <svg class="icon" aria-hidden="true"><use href="#i-probe"/></svg><span data-label>探测 Claude 额度</span>
+        </button>
+      </div>
+    </div>
+    <ul class="quota-cards" id="quota-body"></ul>
+  </section>
+
+  <section class="panel analytics" id="analytics" aria-labelledby="analytics-title">
+    <div class="analytics-head">
+      <h2 class="title" id="analytics-title"><button type="button" id="analytics-toggle" aria-expanded="true" aria-controls="analytics-body" title="收起或展开 Token 用量与额度统计">
+        <span>Token 用量与额度统计</span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button></h2>
+      <p class="analytics-summary" id="analytics-summary" hidden></p>
+    </div>
+    <div class="analytics-body" id="analytics-body">
+      <div class="usage-bar">
+        <div class="seg" id="usage-ranges" role="group" aria-label="统计时间段">
+          <button type="button" data-value="24h" aria-pressed="true" title="按小时统计">近 24 小时</button>
+          <button type="button" data-value="7d" aria-pressed="false" title="按天统计">近 7 天</button>
+          <button type="button" data-value="30d" aria-pressed="false" title="按天统计">近 30 天</button>
+          <button type="button" data-value="all" aria-pressed="false" title="从最早的记录算起，超过 90 天时按周统计">全部</button>
+        </div>
+        <div class="pills" id="usage-engines" role="group" aria-label="按引擎查看统计">
+          <button type="button" data-value="" aria-pressed="true">全部</button>
+          <button type="button" data-value="codex" data-engine="codex" aria-pressed="false">Codex</button>
+          <button type="button" data-value="claude" data-engine="claude" aria-pressed="false">Claude</button>
+          <button type="button" data-value="grok" data-engine="grok" aria-pressed="false">Grok</button>
+          <button type="button" data-value="gemini" data-engine="gemini" aria-pressed="false">Gemini</button>
+        </div>
+      </div>
+      <div class="usage-lead">
+        <p class="usage-sum"><b id="usage-sum">—</b><span id="usage-facts">总 Token</span></p>
+        <span class="usage-meta" id="usage-meta"></span>
+        <button type="button" class="btn btn-small" id="usage-refresh" aria-label="刷新统计" title="重新读取用量与额度统计，不消耗用量">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>刷新</span>
+        </button>
+      </div>
+      <div class="usage-error" id="usage-error" role="status" data-tone="warn" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p id="usage-error-text"></p>
+        <button type="button" class="link" id="usage-retry">重试</button>
+      </div>
+      <div class="usage-content" id="usage-content">
+        <ul class="usage-cards" id="usage-cards" aria-label="各引擎用量"></ul>
+        <div class="usage-chart">
+          <div class="usage-chart-head">
+            <div class="usage-tabs" id="usage-tabs" role="tablist" aria-label="图表视图">
+              <button type="button" role="tab" id="usage-tab-tokens" data-view="tokens" aria-controls="usage-panel" aria-selected="true">Token 用量</button>
+              <button type="button" role="tab" id="usage-tab-quota" data-view="quota" aria-controls="usage-panel" aria-selected="false" tabindex="-1">额度趋势</button>
+            </div>
+            <div class="seg" id="usage-windows" role="group" aria-label="额度窗口" hidden>
+              <button type="button" data-value="fiveHour" aria-pressed="true">5 小时额度 %</button>
+              <button type="button" data-value="weekly" aria-pressed="false">周额度 %</button>
+            </div>
+            <ul class="usage-legend" id="usage-legend" aria-label="图例"></ul>
+          </div>
+          <div class="usage-stage" id="usage-panel" role="tabpanel" aria-labelledby="usage-tab-tokens">
+            <div class="usage-plot" id="usage-plot" role="slider" tabindex="0" aria-label="选择时段" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" hidden></div>
+            <div class="usage-empty" id="usage-empty">
+              <strong id="usage-empty-title">正在读取统计</strong><p id="usage-empty-text"></p>
+              <button type="button" class="btn btn-small" id="usage-empty-action" hidden></button>
+            </div>
+            <div class="usage-tip" id="usage-tip" hidden></div>
+          </div>
+        </div>
+        <details class="archive usage-ledger" id="usage-ledger" hidden>
+          <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span class="archive-title">分时段明细</span><b class="archive-count" id="usage-ledger-count"></b><span class="archive-hint" aria-hidden="true"></span></summary>
+          <div class="usage-scroll" id="usage-scroll" tabindex="0" role="region" aria-label="分时段明细表"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <div class="control">
+
+    <section class="panel brief" id="brief" aria-labelledby="brief-title">
+      <div class="brief-head" id="brief-head">
+        <h2 class="title" id="brief-title"><button type="button" id="brief-toggle" aria-expanded="true" aria-controls="brief-body" title="收起或展开各引擎的模型与推理度">
+          <span>引擎配置</span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button></h2>
+        <p class="brief-summary" id="brief-summary" hidden></p>
+      </div>
+      <ul id="brief-body">
+        <li><button type="button" class="brief-row" data-engine="codex" data-open="backend" title="配置 Codex 的模型与推理度"><span data-face="codex"></span><strong>Codex</strong><span class="brief-lines" data-f="lines"></span></button></li>
+        <li><button type="button" class="brief-row" data-engine="claude" data-open="frontend" title="配置 Claude 的模型与推理度"><span data-face="claude"></span><strong>Claude</strong><span class="brief-lines" data-f="lines"></span></button></li>
+        <li><button type="button" class="brief-row" data-engine="grok" data-open="grok" title="配置 Grok 的模型与推理度"><span data-face="grok"></span><strong>Grok</strong><span class="brief-lines" data-f="lines"></span></button></li>
+        <li><button type="button" class="brief-row" data-engine="gemini" data-open="gemini" title="配置 Gemini 的模型与推理度"><span data-face="gemini"></span><strong>Gemini</strong><span class="brief-lines" data-f="lines"></span></button></li>
+      </ul>
+    </section>
+
+    <section class="panel progress" id="progress" aria-labelledby="progress-title">
+      <div class="section-head"><h2 class="title" id="progress-title">活跃任务</h2><span class="count" id="runs-count"></span></div>
+      <ul class="pipelines" id="pipelines" aria-label="运行中的流水线与并行审查"></ul>
+      <ul class="runs" id="runs" aria-label="运行中的任务"></ul>
+      <p class="empty-line" id="runs-empty">当前没有运行中的任务</p>
+      <details class="archive" id="archive" hidden>
+        <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span class="archive-title">历史归档</span><b class="archive-count" id="archive-count"></b><span class="archive-hint" aria-hidden="true"></span></summary>
+        <div class="archive-body">
+          <div class="archive-group" id="archive-pipelines-block" hidden>
+            <div class="section-head"><h3>流水线与并行审查</h3><span class="count" id="archive-pipelines-count"></span>
+              <button type="button" class="link" id="archive-pipelines-more" hidden></button></div>
+            <ul class="pipelines" id="archive-pipelines"></ul>
+          </div>
+          <div class="archive-group" id="archive-runs-block" hidden>
+            <div class="section-head"><h3>任务</h3><span class="count" id="archive-runs-count"></span>
+              <button type="button" class="link" id="archive-runs-more" hidden></button></div>
+            <ul class="runs" id="archive-runs"></ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel dispatch" id="dispatch" aria-label="派发任务与启动流水线">
+      <div class="tabs" role="tablist" aria-label="任务类型">
+        <button type="button" role="tab" id="tab-backend" data-role="backend" aria-controls="pane-backend" aria-selected="true"><span class="cap"><svg class="icon" aria-hidden="true"><use href="#i-backend"/></svg></span><span>后端</span><i> · </i><small>Codex</small></button>
+        <button type="button" role="tab" id="tab-frontend" data-role="frontend" aria-controls="pane-frontend" aria-selected="false" tabindex="-1"><span class="cap"><svg class="icon" aria-hidden="true"><use href="#i-frontend"/></svg></span><span>前端</span><i> · </i><small>Claude</small></button>
+        <button type="button" role="tab" id="tab-review" data-role="review" aria-controls="pane-review" aria-selected="false" tabindex="-1"><span class="cap"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg></span><span>审查</span><i> · </i><small>多引擎</small></button>
+        <button type="button" role="tab" id="tab-grok" data-role="grok" aria-controls="pane-grok" aria-selected="false" tabindex="-1"><span class="cap"><svg class="icon" aria-hidden="true"><use href="#i-grok"/></svg></span><span>Grok 协作</span><i> · </i><small>Grok CLI</small></button>
+        <button type="button" role="tab" id="tab-gemini" data-role="gemini" aria-controls="pane-gemini" aria-selected="false" tabindex="-1"><span class="cap"><svg class="icon" aria-hidden="true"><use href="#i-gemini"/></svg></span><span>Gemini 协作</span><i> · </i><small>agy CLI</small></button>
+        <button type="button" role="tab" id="tab-pipeline" data-role="pipeline" aria-controls="pane-pipeline" aria-selected="false" tabindex="-1"><span class="cap"><svg class="icon" aria-hidden="true"><use href="#i-pipeline"/></svg></span><span>全栈流水线</span><i> · </i><small>多阶段</small></button>
+      </div>
+
+      <div class="pane" role="tabpanel" id="pane-backend" data-role="backend" aria-labelledby="tab-backend"></div>
+      <div class="pane" role="tabpanel" id="pane-frontend" data-role="frontend" aria-labelledby="tab-frontend" hidden></div>
+      <div class="pane" role="tabpanel" id="pane-review" data-role="review" aria-labelledby="tab-review" hidden></div>
+      <div class="pane" role="tabpanel" id="pane-grok" data-role="grok" aria-labelledby="tab-grok" hidden></div>
+      <div class="pane" role="tabpanel" id="pane-gemini" data-role="gemini" aria-labelledby="tab-gemini" hidden></div>
+
+      <div class="pane" role="tabpanel" id="pane-pipeline" data-role="pipeline" aria-labelledby="tab-pipeline" hidden>
+        <p class="engine-warning" data-f="warning" hidden></p>
+        <ol class="stages">
+          <li data-role="backend">
+            <label><span class="field-label">后端指令 <em>Codex</em></span>
+              <textarea data-f="backendPrompt" rows="3" placeholder="接口、数据与业务逻辑要求"></textarea></label>
+          </li>
+          <li data-role="frontend">
+            <label><span class="field-label">前端指令 <em>Claude</em></span>
+              <textarea data-f="frontendPrompt" rows="3" placeholder="界面、交互与视觉要求"></textarea></label>
+          </li>
+          <li data-role="grok" data-f="grokStage" data-empty>
+            <details data-f="grokDetails">
+              <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span class="field-label">Grok 协作指令 <em>可选</em></span><output data-f="grokFilled"></output></summary>
+              <textarea data-f="grokPrompt" rows="3" aria-label="Grok 协作指令，可选" placeholder="补充测试、脚本或独立模块。留空则不安排 Grok 阶段"></textarea>
+            </details>
+          </li>
+          <li data-role="gemini" data-f="geminiStage" data-empty>
+            <details data-f="geminiDetails">
+              <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span class="field-label">Gemini 协作指令 <em>可选</em></span><output data-f="geminiFilled"></output></summary>
+              <textarea data-f="geminiPrompt" rows="3" aria-label="Gemini 协作指令，可选" placeholder="补充文档、调研或独立模块。留空则不安排 Gemini 阶段"></textarea>
+            </details>
+          </li>
+          <li data-role="review" data-f="reviewStage">
+            <label class="switch"><input type="checkbox" role="switch" data-f="autoReview" checked>
+              <span><b>完成后自动审查</b><small>开发阶段全部成功后开始</small></span></label>
+            <div class="stage-body" data-f="reviewBody">
+              <div data-f="review"></div>
+              <label><span class="field-label">审查补充要求 <em>可选</em></span>
+                <textarea class="compact" data-f="reviewPrompt" rows="2" placeholder="重点关注的风险或验收标准"></textarea></label>
+            </div>
+          </li>
+        </ol>
+        <p class="field-error" data-f="promptError" hidden></p>
+
+        <div class="switches">
+          <label class="switch"><input type="checkbox" role="switch" data-f="parallelDev">
+            <span><b>开发阶段并行执行</b><small>各引擎会同时写入同一目录</small></span></label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label><span class="field-label">项目工作目录 <em data-f="cwdHint">必填</em></span>
+              <input type="text" data-f="cwd" placeholder="项目的绝对路径" spellcheck="false" autocomplete="off"></label>
+            <p class="field-error" data-f="cwdError" hidden></p>
+          </div>
+          <div class="field">
+            <label><span class="field-label">流水线标题 <em>可选</em></span>
+              <input type="text" data-f="title" placeholder="全栈流水线" autocomplete="off"></label>
+          </div>
+        </div>
+
+        <details class="override">
+          <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span>单次覆盖模型与推理度</span><output data-f="overrideSummary"></output></summary>
+          <div class="override-body">
+            <fieldset data-role="backend"><legend>后端 · Codex</legend><div class="engine-fields" data-override="codex"></div></fieldset>
+            <fieldset data-role="frontend"><legend>前端 · Claude</legend><div class="engine-fields" data-override="claudeFrontend"></div></fieldset>
+            <fieldset data-role="review" data-engine="claude"><legend>审查 · Claude</legend><div class="engine-fields" data-override="claudeReview"></div></fieldset>
+            <fieldset data-role="grok"><legend>Grok · 参与开发或审查时生效</legend><div class="engine-fields" data-override="grok"></div></fieldset>
+            <fieldset data-role="gemini"><legend>Gemini · 参与开发或审查时生效</legend><div class="engine-fields" data-override="gemini"></div></fieldset>
+          </div>
+        </details>
+
+        <div class="submit">
+          <button type="button" class="btn btn-solid btn-large" data-f="submit"><svg class="icon" aria-hidden="true"><use href="#i-pipeline"/></svg><span>启动流水线</span></button>
+          <kbd>Ctrl + Enter</kbd>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <div class="stream-cell">
+    <section class="panel stream" id="stream" aria-labelledby="stream-title">
+      <div class="section-head stream-head">
+        <h2 class="title" id="stream-title">事件流</h2><span class="count" id="stream-count"></span>
+        <div class="stream-actions">
+          <button type="button" class="btn btn-small" id="sort"><svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg><span>最新在上</span></button>
+          <button type="button" class="btn btn-small" id="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>清空日志</span></button>
+        </div>
+      </div>
+      <div class="filters">
+        <div class="pills" role="group" aria-label="按引擎筛选" data-filter="engine">
+          <button type="button" data-value="" aria-pressed="true">全部<b></b></button>
+          <button type="button" data-value="codex" data-engine="codex" aria-pressed="false">Codex<b></b></button>
+          <button type="button" data-value="claude" data-engine="claude" aria-pressed="false">Claude<b></b></button>
+          <button type="button" data-value="grok" data-engine="grok" aria-pressed="false">Grok<b></b></button>
+          <button type="button" data-value="gemini" data-engine="gemini" aria-pressed="false">Gemini<b></b></button>
+        </div>
+        <div class="seg" role="group" aria-label="按事件类型筛选" data-filter="type">
+          <button type="button" data-value="" aria-pressed="true">全部</button>
+          <button type="button" data-value="key" aria-pressed="false" title="仅看关键输出：消息、工具、警告、错误与结论">关键输出</button>
+          <button type="button" data-value="message" aria-pressed="false">消息</button>
+          <button type="button" data-value="tool" aria-pressed="false">工具</button>
+          <button type="button" data-value="error" aria-pressed="false">错误</button>
+        </div>
+        <div class="seg" role="group" aria-label="按角色筛选" data-filter="role">
+          <button type="button" data-value="" aria-pressed="true">全部角色</button>
+          <button type="button" data-value="backend" aria-pressed="false">后端</button>
+          <button type="button" data-value="frontend" aria-pressed="false">前端</button>
+          <button type="button" data-value="review" aria-pressed="false">审查</button>
+          <button type="button" data-value="grok" aria-pressed="false">Grok 协作</button>
+          <button type="button" data-value="gemini" aria-pressed="false">Gemini 协作</button>
+        </div>
+        <span class="filter-run"><select id="filter-run" aria-label="按任务筛选"></select>
+          <button type="button" class="link" id="filter-reset" hidden>清除筛选</button></span>
+      </div>
+      <div class="stream-scroll" id="stream-scroll" tabindex="-1">
+        <button type="button" class="fresh" id="fresh" hidden></button>
+        <ol class="events" id="events"></ol>
+        <div class="empty" id="stream-empty">
+          <span class="empty-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <strong id="empty-title">正在读取事件</strong>
+          <p id="empty-text"></p>
+          <button type="button" class="btn btn-small" id="empty-action" hidden></button>
+        </div>
+        <div class="stream-foot" id="stream-foot" hidden>
+          <span id="foot-text"></span>
+          <button type="button" class="btn" id="load-more">加载更早的事件</button>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="credit">角色设定参考 ZipZipPipe · CC BY-NC-SA 4.0（非商用）</footer>
+
+  <div class="toasts" id="toasts" role="region" aria-label="通知" aria-live="polite"></div>
+</div>
+
+<template id="tpl-engine-fields">
+  <div class="field f-model">
+    <label><span class="field-label">模型</span><select data-f="model" disabled></select></label>
+    <input type="text" data-f="custom" aria-label="自定义模型名称" placeholder="输入模型名称" spellcheck="false" autocomplete="off" hidden>
+    <p class="field-note" data-f="modelNote" hidden></p>
+    <p class="field-error" data-f="modelError" hidden></p>
+  </div>
+  <div class="field f-effort">
+    <label><span class="field-label">推理度</span><select data-f="effort" disabled></select></label>
+    <p class="field-note" data-f="effortNote" hidden></p>
+    <p class="field-error" data-f="effortError" hidden></p>
+  </div>
+  <div class="field f-access" data-f="accessField">
+    <label><span class="field-label" data-f="accessLabel">权限模式</span><select data-f="access" disabled></select></label>
+    <p class="field-note" data-f="accessNote" hidden></p>
+  </div>
+</template>
+
+<template id="tpl-quota">
+  <div class="sheet" data-f="sheet">
+    <span class="scene" aria-hidden="true"><svg data-f="scene"></svg></span>
+    <span class="motif" aria-hidden="true"><svg><rect data-f="motif" width="100%" height="100%"/></svg></span>
+    <i class="lace" aria-hidden="true"></i>
+    <i class="frame" aria-hidden="true"></i>
+    <div class="quota-info">
+      <div class="quota-id">
+        <p class="mood" data-f="mood"><span class="mood-line" data-f="line"></span><span class="mood-state" data-f="state"></span></p>
+        <div class="quota-name"><h3 data-f="name"></h3><span class="plan" data-f="plan" hidden></span></div>
+        <p class="quota-meta"><span data-f="duty"></span><span class="source" data-f="source"></span></p>
+      </div>
+      <div class="quota-windows">
+        <div class="window" data-window="fiveHour"></div>
+        <div class="window" data-window="weekly"></div>
+      </div>
+      <p class="quota-note" data-f="note" hidden></p>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-window">
+  <span class="window-name"><b data-f="name"></b><small data-f="hint"></small><span class="window-tag" data-f="tag" hidden></span></span>
+  <span class="window-value"><b data-f="percent"></b><i>%</i></span>
+  <span class="window-meter" data-f="meter" role="meter" aria-valuemin="0" aria-valuemax="100"></span>
+  <span class="window-reset"><span data-f="left"></span><span data-f="at"></span></span>
+  <span class="window-void" data-f="void"></span>
+</template>
+
+<template id="tpl-usage-card">
+  <div class="usage-who"><span data-f="face"></span><h3><button type="button" data-f="pick" aria-pressed="false"></button></h3></div>
+  <p class="usage-total"><b data-f="total">—</b><span>Token</span></p>
+  <p class="usage-facts"><span data-f="runs"></span><span data-f="cost" title="按引擎上报的费用累计，仅供参考" hidden></span></p>
+  <div class="usage-mix" data-f="mix" role="img"></div>
+  <ul class="usage-parts" data-f="parts"></ul>
+  <table class="usage-quota">
+    <thead><tr><th scope="col">额度</th><th scope="col">当前</th><th scope="col" title="所选时间段内的最高用量">峰值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" title="5 小时额度">5h</th><td data-f="nowFiveHour"></td><td data-f="peakFiveHour"></td></tr>
+      <tr><th scope="row" title="周额度">周</th><td data-f="nowWeekly"></td><td data-f="peakWeekly"></td></tr>
+    </tbody>
+  </table>
+</template>
+
+<template id="tpl-review">
+  <div class="review-options" data-role="review"><div class="review-body">
+    <div class="field">
+      <div class="review-head"><span class="field-label">审查引擎 <em>可多选</em></span><span class="readonly-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>全部引擎强制只读</span></div>
+      <div class="picks" role="group" aria-label="审查引擎，可多选，至少一个" data-f="engines"></div>
+      <p class="field-error" data-f="engineError" role="status" hidden></p>
+    </div>
+    <div class="field half">
+      <label class="switch"><input type="checkbox" role="switch" data-f="parallel">
+        <span><b>多路分身并行审查</b><small>按侧重点拆成几路同时审查</small></span></label>
+      <div class="choice" role="radiogroup" aria-label="分轨预设" data-f="presets" hidden>
+        <label><input type="radio" data-field="trackPreset" value="2-track"><span><b>2 路分身</b><small>前端交互 + 后端契约</small></span></label>
+        <label><input type="radio" data-field="trackPreset" value="3-track"><span><b>3 路分身</b><small>前端 + 后端 + 安全权限</small></span></label>
+      </div>
+    </div>
+    <div class="field half">
+      <span class="field-label">审查范围</span>
+      <div class="choice" role="radiogroup" aria-label="审查范围">
+        <label><input type="radio" data-field="scope" value="incremental"><span><b>增量审查</b><small>仅更新部分</small></span></label>
+        <label><input type="radio" data-field="scope" value="full"><span><b>全量审查</b><small>首次 / 整项目</small></span></label>
+      </div>
+    </div>
+    <div class="field" data-f="filesField" hidden>
+      <label><span class="field-label">变更文件清单 <em>可选，留空自动查 git diff</em></span>
+        <textarea class="compact" data-f="files" rows="2" placeholder="每行一个，或用逗号分隔" spellcheck="false"></textarea></label>
+    </div>
+    <div class="assign" data-f="assign" hidden>
+      <span class="assign-title" data-f="assignTitle"></span>
+      <ul data-f="plan"></ul>
+    </div>
+    <button type="button" class="link" data-f="reset" hidden>恢复为默认审查策略</button>
+  </div></div>
+</template>
+
+<template id="tpl-task">
+  <p class="engine-warning" data-f="warning" hidden></p>
+  <div class="field">
+    <label><span class="field-label">指令</span>
+      <textarea data-f="prompt" rows="6"></textarea></label>
+    <p class="field-error" data-f="promptError" hidden></p>
+  </div>
+  <div data-f="review"></div>
+  <div class="field-row">
+    <div class="field">
+      <label><span class="field-label">工作目录 <em data-f="cwdHint">必填</em></span>
+        <input type="text" data-f="cwd" placeholder="项目的绝对路径" spellcheck="false" autocomplete="off"></label>
+      <p class="field-error" data-f="cwdError" hidden></p>
+    </div>
+    <div class="field">
+      <label><span class="field-label">任务标题 <em>可选</em></span>
+        <input type="text" data-f="title" autocomplete="off"></label>
+    </div>
+  </div>
+  <details class="override" data-f="overrideBox">
+    <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span data-f="overrideTitle">单次覆盖模型与推理度</span><output data-f="overrideSummary"></output></summary>
+    <div class="override-body" data-f="override"></div>
+  </details>
+  <div class="submit">
+    <button type="button" class="btn btn-solid btn-large" data-f="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span data-f="submitText"></span></button>
+    <kbd>Ctrl + Enter</kbd>
+  </div>
+</template>
+
+</body>
+</html>
